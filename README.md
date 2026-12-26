@@ -55,9 +55,9 @@ Everything below is the portfolio itself and lives in this repo.
 
 | | |
 | --- | --- |
-| `index.html` | the homepage — about, awards, featured work, photography, video, projects, contact form |
+| `index.html` | the homepage — stories, photos, video, awards, bio, projects, contact form |
 | `404.html` | custom not-found page |
-| `assets/`, `photos/JPEG/` | profile photo, résumé, publication logos (`assets/logos/`), and the photography on the homepage (`photos/JPEG/thumbs/` holds the grid-size copies) |
+| `assets/`, `photos/JPEG/` | profile photo, résumé, story pictures (`assets/clips/`), video thumbnails (`assets/video/`), and the photography on the homepage (`photos/JPEG/thumbs/` holds the small-screen copies) |
 | `serve.py` | local preview server for the homepage |
 | `main-in-ballot-search/` | a small standalone lookup page |
 

@@ -1,968 +1,523 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<script>
-  try {
-    if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
-  } catch (e) {}
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Justin Diep</title>
-<meta name="description" content="Personal journalism portfolio of Justin Diep, featuring news reporting and photography.">
-<meta property="og:title" content="Justin Diep - Journalism Portfolio">
-<meta property="og:description" content="Journalism student at the University of Nebraska-Lincoln. Reporting, photography, and video journalism portfolio.">
+<meta name="description" content="Justin Diep is a Nebraska based reporter and photographer. News reporting, photography and video.">
+<meta property="og:title" content="Justin Diep, reporter and photographer">
+<meta property="og:description" content="News reporting, photography and video by Justin Diep, a journalism student at the University of Nebraska-Lincoln.">
 <meta property="og:image" content="https://diepjustin.github.io/assets/diepjustin-mug.jpeg">
 <meta property="og:url" content="https://diepjustin.github.io/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=dark_mode,light_mode,menu&display=block" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wdth,wght@18..144,87,700&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
 <style>
-  html,body{margin:0;padding:0;}
-  body{overscroll-behavior:none;background:rgb(var(--noir-bg));color:var(--ink-secondary);}
-  main>:first-child{margin-top:0!important;}
-  ::-webkit-scrollbar{display:none;}
-  .material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;}
-  .sr-only-focusable:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
-  :root{
-    --noir-bg: 9 9 11;
-    --ink-primary: 255 255 255;
-    --surface: #121215;
-    --surface-container: #18181c;
-    --surface-container-high: #222227;
-    --ink-secondary: #e4e4e7;
-    --ink-tertiary: #a1a1aa;
-    --border-subtle: #27272a;
-    --zc-200: #e4e4e7;
-    --zc-300: #d4d4d8;
-    --zc-400: #a1a1aa;
-    --zc-500: #71717a;
-    --zc-600: #52525b;
-    --zc-700: #3f3f46;
+  /* Merriweather's hyphen is wide enough to read as a dash in headlines, so hyphens there come from a system serif. */
+  @font-face { font-family: Hyphen; font-weight: 700; unicode-range: U+2D; src: local('Georgia Bold'), local('Georgia-Bold'), local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'); }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font: 400 15px/1.5 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif; }
+  h1, h2, h3, p, ul, figure { margin: 0; padding: 0; min-width: 0; }
+  h1, h2, h3 { font-family: Hyphen, Merriweather, Georgia, serif; font-weight: 700; font-stretch: 87%; letter-spacing: -.003em; }
+  ul { list-style: none; }
+  img { display: block; width: 100%; object-fit: cover; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #0b5cad; outline-offset: 2px; }
+  .nb { font-style: normal; white-space: nowrap; }
+  .skip { position: absolute; left: -9999px; z-index: 1; padding: 10px 16px; background: #111; color: #fff; }
+  .skip:focus { left: 8px; top: 8px; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; padding: 12px 0 14px; }
+  h1 { margin-right: auto; font-size: 28px; line-height: 1.3; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .who { width: 100%; color: #444; }
+
+  /* Stories */
+  article > a { display: block; }
+  article h2 a { text-decoration: none; }
+  article h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .outlet { font-size: 13px; line-height: 1.45; color: #555; }
+  .award { margin-top: 4px; font-size: 13px; line-height: 1.45; }
+  .top { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 32px; }
+  .lead { display: flex; flex-direction: column; container-type: inline-size; }
+  .lead h2 { margin: 0 0 14px; font-size: clamp(38px, 5.75cqi, 46px); font-variation-settings: 'opsz' 51; line-height: 1.1; text-wrap: balance; }
+  .lead > a { display: flex; flex: 1; min-height: 0; }
+  .lead > a img { flex: 1; min-width: 0; height: 100%; }
+  .lead > p { padding-top: 10px; font-size: 17px; }
+  .lead > .outlet { padding-top: 3px; font-size: 14px; }
+  .lead > .award { padding-top: 0; font-size: 14px; }
+  .side { display: grid; align-content: space-between; gap: 26px; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+  .side img, .three img, .small img { height: auto; }
+  .side h2, .three h2 { margin: 11px 0 6px; font-size: 22px; line-height: 1.2; text-wrap: pretty; }
+  .side p, .three p { line-height: 1.42; }
+  .side .outlet, .three .outlet { margin-top: 5px; }
+  .side .award, .three .award { line-height: 1.45; }
+  .small { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 40px 0 28px; }
+  .small article { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .small h2 { margin: 0 0 6px; font-size: 17px; line-height: 1.24; text-wrap: pretty; }
+
+  /* "More stories" and "More photos" */
+  .more summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid; cursor: pointer; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more[open] summary { margin-bottom: 20px; }
+  .more ul { columns: 2; column-gap: 40px; max-width: 1000px; }
+  .more li { margin: 0 0 14px; break-inside: avoid; line-height: 1.35; }
+  .more li a { text-decoration: none; }
+  .more li a:hover { text-decoration: underline; }
+  .more li span { display: block; font-size: 13px; color: #555; }
+
+  /* Photos */
+  .section { margin: 56px 0 14px; font-size: 24px; line-height: 1.2; }
+  .photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+  .photos + .more { margin-top: 26px; }
+  .photo { display: block; cursor: zoom-in; }
+  .photo img { height: auto; }
+  figcaption { max-width: 680px; padding-top: 8px; font-size: 13px; line-height: 1.5; color: #444; }
+
+  /* Video */
+  .videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 24px; }
+  .videos article { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .videos h2 { margin: 0 0 6px; font-size: 20px; line-height: 1.24; text-wrap: pretty; }
+  .play { position: relative; }
+  .play img { height: auto; }
+  .play::before { content: ""; position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; background: #111; }
+  .play::after { content: ""; position: absolute; right: 23px; bottom: 22px; border: solid transparent; border-width: 8px 0 8px 13px; border-left-color: #fff; }
+
+  /* Awards */
+  .awards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+  .awards h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.26; letter-spacing: 0; text-wrap: pretty; }
+  .awards p { font-size: 14px; line-height: 1.45; }
+  .awards p + p { margin-top: 3px; color: #444; }
+  .awards a { text-underline-offset: 2px; }
+
+  /* About, data and contact */
+  .foot { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 56px 0 40px; }
+  .foot h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; }
+  .foot p { margin: 0 0 12px; }
+  .me { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-content: start; }
+  .me img { height: auto; aspect-ratio: 1; }
+  .social { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .social a { display: inline-flex; align-items: center; min-height: 44px; }
+  form { max-width: 420px; }
+  label { display: block; }
+  input, textarea { display: block; width: 100%; margin-bottom: 12px; padding: 9px; border: 1px solid #888; border-radius: 0; background: #fff; color: #111; font: inherit; font-size: 16px; }
+  textarea { resize: vertical; }
+  form button { min-height: 44px; padding: 0 18px; border: 1px solid #888; border-radius: 0; background: #fff; color: #111; font: inherit; cursor: pointer; }
+
+  /* Full-size photo viewer */
+  #viewer { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 56px 64px 20px; border: 0; background: #111; color: #fff; }
+  #viewer[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #viewer img { flex: 0 1 auto; width: auto; max-width: 100%; min-height: 0; object-fit: contain; }
+  #viewer p { max-width: 720px; padding-top: 12px; font-size: 14px; }
+  #viewer button { position: absolute; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; font-size: 34px; line-height: 1; cursor: pointer; }
+  #viewer button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+  #viewer-close { top: 6px; right: 8px; }
+  #viewer-prev { top: calc(50% - 24px); left: 8px; }
+  #viewer-next { top: calc(50% - 24px); right: 8px; }
+
+  @media (max-width: 1000px) {
+    .page { padding: 0 18px; }
+    header { padding: 12px 0 6px; }
+    .who { order: 1; }
+    nav { order: 2; width: 100%; }
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .lead > a img { height: auto; aspect-ratio: 1.9 !important; }
+    .side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .three { gap: 24px; }
+    .small, .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  html.light{
-    --noir-bg: 255 255 255;
-    --ink-primary: 9 9 11;
-    --surface: #f4f4f5;
-    --surface-container: #e4e4e7;
-    --surface-container-high: #d4d4d8;
-    --ink-secondary: #27272a;
-    --ink-tertiary: #52525b;
-    --border-subtle: #d4d4d8;
-    --zc-200: #27272a;
-    --zc-300: #3f3f46;
-    --zc-400: #52525b;
-    --zc-500: #71717a;
-    --zc-600: #71717a;
-    --zc-700: #d4d4d8;
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .me { grid-column: 1 / -1; max-width: 620px; }
   }
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto!important;}
-    *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important;}
+  @media (max-width: 700px) {
+    .who { font-size: 14px; }
+    .who span { display: none; }
+    nav { gap: 0 14px; }
+    .side, .three, .small, .photos, .videos, .videos article, .awards, .foot { grid-template-columns: minmax(0, 1fr); }
+    .top, .side, .three { gap: 30px; }
+    .lead h2 { font-size: clamp(31px, 8.4vw, 44px); }
+    .lead > a img { flex: none; width: calc(100% + 36px); margin: 0 -18px; aspect-ratio: 3 / 2 !important; }
+    .side h2, .three h2 { font-size: 24px; }
+    .small article { grid-template-columns: 128px minmax(0, 1fr); }
+    .small h2 { font-size: 18px; }
+    .more ul { columns: 1; }
+    .section { margin-top: 44px; }
+    .awards { gap: 22px; }
+    .foot { gap: 28px; }
+    .me { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; }
+    #viewer { padding: 56px 12px 64px; }
+    #viewer-prev, #viewer-next { top: auto; bottom: 8px; }
   }
 </style>
-<script src="https://cdn.tailwindcss.com/3.4.17?plugins=forms,container-queries"></script>
-<script id="tailwind-config">tailwind.config = {
-  darkMode: "class",
-  theme: {
-    extend: {
-      colors: {
-        "noir-bg": "rgb(var(--noir-bg) / <alpha-value>)",
-        "surface": "var(--surface)",
-        "surface-container": "var(--surface-container)",
-        "surface-container-high": "var(--surface-container-high)",
-        "ink-primary": "rgb(var(--ink-primary) / <alpha-value>)",
-        "ink-secondary": "var(--ink-secondary)",
-        "ink-tertiary": "var(--ink-tertiary)",
-        "border-subtle": "var(--border-subtle)",
-        zinc: {
-          200: "var(--zc-200)",
-          300: "var(--zc-300)",
-          400: "var(--zc-400)",
-          500: "var(--zc-500)",
-          600: "var(--zc-600)",
-          700: "var(--zc-700)"
-        }
-      },
-      spacing: {
-        "gutter": "1.5rem",
-        "margin-mobile": "1.25rem",
-        "gutter-mobile": "1rem",
-        "space-xs": "0.25rem",
-        "space-sm": "0.5rem",
-        "space-md": "1rem",
-        "space-lg": "1.75rem",
-        "margin": "2rem",
-        "space-xl": "3rem"
-      },
-      fontFamily: {
-        "headline": ["Newsreader", "serif"],
-        "label": ["JetBrains Mono", "monospace"]
-      }
-    }
-  }
-};</script>
 </head>
-<body class="bg-noir-bg font-sans text-ink-secondary antialiased min-h-screen flex flex-col selection:bg-ink-primary/20 selection:text-noir-bg">
+<body>
 
-<a href="#main-content" class="sr-only-focusable fixed top-2 left-2 z-[100] bg-ink-primary text-noir-bg font-label text-xs font-semibold px-4 py-2 rounded">Skip to main content</a>
+<a class="skip" href="#main-content">Skip to main content</a>
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-noir-bg/90 backdrop-blur-md border-b border-border-subtle">
-  <div class="h-16 max-w-5xl mx-auto px-gutter-mobile md:px-margin flex items-center justify-between gap-space-sm">
-    <a class="font-headline text-xl font-medium tracking-tight text-ink-primary" href="#">Justin Diep</a>
-    <nav class="hidden md:flex items-center gap-space-md font-label text-xs tracking-wider">
-      <a class="text-ink-tertiary hover:text-ink-primary transition-colors py-1" href="#about">About</a>
-      <a class="text-ink-tertiary hover:text-ink-primary transition-colors py-1" href="#writing">Writing</a>
-      <a class="text-ink-tertiary hover:text-ink-primary transition-colors py-1" href="#photography">Photography</a>
-      <a class="text-ink-tertiary hover:text-ink-primary transition-colors py-1" href="#video">Video</a>
-      <a class="text-ink-tertiary hover:text-ink-primary transition-colors py-1" href="#projects">Projects</a>
-      <a class="text-ink-tertiary hover:text-ink-primary transition-colors py-1" href="#contact">Contact</a>
-      <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme" class="w-8 h-8 flex items-center justify-center text-ink-tertiary hover:text-ink-primary transition-colors">
-        <span id="theme-toggle-icon" class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;">dark_mode</span>
-      </button>
-    </nav>
-    <div class="flex items-center gap-1 md:hidden">
-      <button id="theme-toggle-mobile" type="button" aria-pressed="false" aria-label="Switch to light theme" class="w-11 h-11 flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors">
-        <span id="theme-toggle-icon-mobile" class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;">dark_mode</span>
-      </button>
-      <button id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" class="w-11 h-11 flex items-center justify-center text-ink-secondary hover:text-ink-primary transition-colors">
-        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-      </button>
-    </div>
-  </div>
-  <nav id="mobile-nav" class="hidden md:hidden border-t border-border-subtle bg-noir-bg font-label text-sm">
-    <a class="min-h-11 flex items-center px-gutter-mobile text-ink-secondary hover:text-ink-primary" href="#about">About</a>
-    <a class="min-h-11 flex items-center px-gutter-mobile text-ink-secondary hover:text-ink-primary" href="#writing">Writing</a>
-    <a class="min-h-11 flex items-center px-gutter-mobile text-ink-secondary hover:text-ink-primary" href="#photography">Photography</a>
-    <a class="min-h-11 flex items-center px-gutter-mobile text-ink-secondary hover:text-ink-primary" href="#video">Video</a>
-    <a class="min-h-11 flex items-center px-gutter-mobile text-ink-secondary hover:text-ink-primary" href="#projects">Projects</a>
-    <a class="min-h-11 flex items-center px-gutter-mobile text-ink-secondary hover:text-ink-primary" href="#contact">Contact</a>
+<div class="page">
+<header>
+  <h1>Justin Diep</h1>
+  <nav aria-label="Main">
+    <a href="#writing">Stories</a>
+    <a href="#photography">Photos</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="assets/justin-diep-resume.pdf" target="_blank" rel="noopener">Resume</a>
   </nav>
+  <p class="who">Nebraska based reporter and photographer. <span>News intern at the Lincoln Journal Star, formerly at the Omaha World-Herald and St. Louis Post-Dispatch.</span></p>
 </header>
 
-<main id="main-content" class="w-full pt-16 flex-1 bg-noir-bg max-w-5xl mx-auto px-gutter-mobile md:px-margin">
-<div class="flex flex-col w-full">
-
-  <!-- Hero -->
-  <section class="pt-space-xl pb-space-xl">
-    <div class="flex flex-col md:flex-row items-start gap-space-lg">
-      <div class="relative shrink-0">
-        <div class="w-28 h-28 md:w-36 md:h-36 rounded-full overflow-hidden bg-surface ring-1 ring-ink-primary/15 shadow-xl shadow-black/80">
-          <img alt="Justin Diep" class="w-full h-full object-cover" src="assets/diepjustin-mug.jpeg"/>
-        </div>
-      </div>
-      <div class="flex-1 flex flex-col justify-center">
-        <h1 class="font-headline text-4xl md:text-5xl text-ink-primary font-normal tracking-tight">Justin Diep</h1>
-        <p class="font-headline text-xl md:text-2xl text-zinc-300 italic mt-space-xs mb-space-md max-w-2xl font-normal leading-relaxed">
-          Journalism, advertising and public relations, and broadcasting-media production triple major at the University of Nebraska-Lincoln
-        </p>
-        <div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
-          <a class="inline-flex items-center gap-space-xs bg-ink-primary text-noir-bg font-label text-xs font-semibold px-4 py-2 rounded shadow hover:bg-ink-secondary transition-all" href="assets/justin-diep-resume.pdf" target="_blank" rel="noopener noreferrer">
-            <span>📄 Resume</span>
-          </a>
-          <a class="inline-flex items-center gap-space-xs bg-surface border border-zinc-700 text-zinc-300 hover:text-ink-primary hover:border-zinc-400 font-label text-xs px-3 py-2 rounded transition-colors" href="https://x.com/Justin_Diep_" rel="noreferrer" target="_blank">
-            <span>X / Twitter</span>
-          </a>
-          <a class="inline-flex items-center gap-space-xs bg-surface border border-zinc-700 text-zinc-300 hover:text-ink-primary hover:border-zinc-400 font-label text-xs px-3 py-2 rounded transition-colors" href="https://www.instagram.com/justin_diep_photography/" rel="noreferrer" target="_blank">
-            <span>Instagram</span>
-          </a>
-          <a class="inline-flex items-center gap-space-xs bg-surface border border-zinc-700 text-zinc-300 hover:text-ink-primary hover:border-zinc-400 font-label text-xs px-3 py-2 rounded transition-colors" href="https://www.linkedin.com/in/diepjustin" rel="noreferrer" target="_blank">
-            <span>LinkedIn</span>
-          </a>
-        </div>
+<main id="main-content">
+  <div id="writing">
+    <div class="top">
+      <article class="lead">
+        <h2><a href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener">Most of Omaha ICE raid detainees had no criminal record</a></h2>
+        <a href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/4/8d/48d546aa-e476-4fa0-a305-ea19a038f674/685639cece02c.preview.png?crop=1600%2C840%2C0%2C29&amp;resize=1200%2C630&amp;order=crop%2Cresize" alt="Federal agents and people in plain clothes stand in a line beside a bus under a tree" width="1200" height="630" style="aspect-ratio: 1.6; object-position: 66% 50%"></a>
+        <p>We checked court records for more than 60 people detained in the raid.</p>
+        <p class="outlet">Omaha World-Herald, June 2025</p>
+        <p class="award">Honorable mention, Student Excellence in Written Reporting, Asian American Journalists Association, 2026</p>
+      </article>
+      <div class="side">
+        <article>
+          <a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/dailynebraskan.com/content/tncms/assets/v3/editorial/8/aa/8aa2c322-85f8-4925-a4c0-16885f9f90ec/690284e5174ba.image.jpg?crop=1763%2C926%2C0%2C124&amp;resize=960%2C504&amp;order=crop%2Cresize" alt="People talking in a group outdoors, several in red" width="960" height="504" style="aspect-ratio: 2.4; object-position: 60% 45%"></a>
+          <h2><a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener">UNL used bad data to make <i class="nb">$27.5 million</i> cuts, faculty say</a></h2>
+          <p>I broke stories on the cuts using leaked documents.</p>
+          <p class="outlet">The Daily Nebraskan, October 2025</p>
+          <p class="award">Honorable mention, Investigative Story, College Media Association Pinnacle Awards, 2026</p>
+          <p class="award">Honorable mention, In-Depth News Story, Associated Collegiate Press Story of the Year, 2026</p>
+        </article>
+        <article>
+          <a href="https://omaha.com/news/local/article_10f919e4-8d35-4b71-8b67-d9ed748ab0b8.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/1/0f/10f919e4-8d35-4b71-8b67-d9ed748ab0b8/6894ed6c549f1.preview.jpg?crop=1920%2C1008%2C0%2C35&amp;resize=960%2C504&amp;order=crop%2Cresize" alt="Aerial view of the damaged Horizon Biofuels plant" width="960" height="504" style="aspect-ratio: 2.4; object-position: 45% 50%"></a>
+          <h2><a href="https://omaha.com/news/local/article_10f919e4-8d35-4b71-8b67-d9ed748ab0b8.html" target="_blank" rel="noopener">Horizon Biofuels plant had dust complaints before fatal explosion</a></h2>
+          <p>I found a dust complaint filed five months before the blast.</p>
+          <p class="outlet">Omaha World-Herald, August 2025</p>
+        </article>
       </div>
     </div>
-  </section>
-
-  <!-- About -->
-  <section class="scroll-mt-20 py-space-lg bg-surface border border-border-subtle rounded-xl p-space-lg mb-space-md" id="about">
-    <h2 class="font-headline text-2xl text-ink-primary mb-space-md">About Me</h2>
-    <div class="flex flex-col gap-space-md text-zinc-300 text-sm md:text-[15px] leading-relaxed">
-      <p>I'm a senior journalism student at the <span class="text-ink-primary font-semibold">University of Nebraska-Lincoln</span> and news intern at the <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://journalstar.com" target="_blank" rel="noopener noreferrer">Lincoln Journal Star</a>.</p>
-      <p>I serve as an assistant news editor and photographer at <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://dailynebraskan.com" target="_blank" rel="noopener noreferrer">The Daily Nebraskan</a>. I lead coverage of the NU Board of Regents and university administration, including breaking stories on UNL's budget cuts in 2025 using leaked internal documents. As a photographer, I've covered spot news, political rallies, concerts and Husker Athletics including Nebraska Volleyball at the semifinals at the 2024 NCAA Tournament.</p>
-      <p>I also serve as a videographer for <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://www.jacht.agency/" target="_blank" rel="noopener noreferrer">Jacht</a>, a student-run advertising agency, producing brand storytelling and marketing content for clients.</p>
-      <p>My earlier experience includes internships at the <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://www.stltoday.com/" target="_blank" rel="noopener noreferrer">St. Louis Post-Dispatch</a>, where I reported on the aftermath of a jail riot; the <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://omaha.com" target="_blank" rel="noopener noreferrer">Omaha World-Herald</a>, where I collaborated on coverage of an ICE raid at an Omaha meatpacking plant and its aftermath; and <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://www.enterprisepub.com/" target="_blank" rel="noopener noreferrer">Enterprise Media Group</a>, where I was selected for <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://journalism.unl.edu/news/summer-internship-program-addresses-brain-drain-rural-communities/" target="_blank" rel="noopener noreferrer">UNL's Rural Nebraska Journalism Program</a> to report across eastern Nebraska and western Iowa. I previously was a marketing intern at E &amp; A Consulting Group, a civil engineering firm in Omaha.</p>
-      <p class="text-ink-tertiary text-xs leading-relaxed pt-2 border-t border-border-subtle">I got my start in journalism at <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary transition-colors" href="https://bhsorator.com/" target="_blank" rel="noopener noreferrer">Omaha Bryan High School</a>, first taking photos for The Crusader yearbook and later reporting, editing and designing The Orator newspaper. I was named the 2023 Nebraska High School Journalist of the Year during my senior year.</p>
+    <div class="three">
+      <article>
+        <a href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/clips/omaha-immigration-court.jpg" alt="Signs outside the Omaha Immigration Court visitor entrance" width="1200" height="800" style="aspect-ratio: 3 / 2; object-position: 30% 50%" loading="lazy"></a>
+        <h2><a href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener">Chaos and confusion inside Omaha’s Immigration Court</a></h2>
+        <p>I reported from inside the court for a project by student journalists at six universities.</p>
+        <p class="outlet">Lives in the Balance, June 2026</p>
+        <p class="award">Winner, Best College/University-Produced Community or Niche Website, Editor &amp; Publisher EPPY Awards, 2026, for the Lives in the Balance project</p>
+      </article>
+      <article>
+        <a href="https://omaha.com/news/local/crime-courts/article_c03690a8-0295-4c16-9e73-656b5446dd06.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/c/03/c03690a8-0295-4c16-9e73-656b5446dd06/686ffdae3862b.preview.png?resize=960%2C540" alt="Two officers and a person with one hand raised beside an SUV at sunrise" width="960" height="540" style="aspect-ratio: 3 / 2; object-position: 50% 50%" loading="lazy"></a>
+        <h2><a href="https://omaha.com/news/local/crime-courts/article_c03690a8-0295-4c16-9e73-656b5446dd06.html" target="_blank" rel="noopener">ICE operation that netted ‘<i class="nb">MS-13</i> kingpin’ spanned both sides of <i class="nb">Nebraska-Iowa</i> border</a></h2>
+        <p>I noticed that video of the “Omaha” arrests was actually shot in Council Bluffs, Iowa.</p>
+        <p class="outlet">Omaha World-Herald, July 2025</p>
+      </article>
+      <article>
+        <a href="https://www.stltoday.com/news/local/crime-courts/article_98b76691-8411-46e3-9818-d48b2059b610.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/stltoday.com/content/tncms/assets/v3/editorial/9/8b/98b76691-8411-46e3-9818-d48b2059b610/6a545379ecc2b.preview.jpg?crop=1763%2C926%2C0%2C124&amp;resize=960%2C504&amp;order=crop%2Cresize" alt="Aerial view of the St. Louis County jail building" width="960" height="504" style="aspect-ratio: 3 / 2; object-position: 50% 50%" loading="lazy"></a>
+        <h2><a href="https://www.stltoday.com/news/local/crime-courts/article_98b76691-8411-46e3-9818-d48b2059b610.html" target="_blank" rel="noopener">Guards left inmates roaming free in St. Louis County jail, made riot worse, report says</a></h2>
+        <p class="outlet">St. Louis Post-Dispatch, July 2026</p>
+      </article>
     </div>
-    <div class="mt-space-lg pt-space-lg border-t border-border-subtle">
-      <div class="flex flex-col gap-3">
-        <div class="flex flex-nowrap items-center justify-start gap-3 overflow-x-auto">
-          <a href="https://dailynebraskan.com" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/daily-nebraskan.png" alt="The Daily Nebraskan" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
-          <a href="https://www.nebraskanewsservice.net" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/nebraska-news-service.png" alt="Nebraska News Service" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
+    <div class="small">
+      <article>
+        <a href="https://www.dailynebraskan.com/news/chancellor-rodney-bennett-to-get-1-1-million-buyout-for-leaving-unl/article_d04deef2-fb93-4fd8-a2f9-05e8072d8c45.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/dailynebraskan.com/content/tncms/assets/v3/editorial/7/c7/7c7a3da2-faa6-11ef-b159-db4e3aea5264/67c9cac1d38c1.image.jpg?resize=480%2C320" alt="Rodney Bennett talking with two men in suits" width="480" height="320" style="aspect-ratio: 3 / 2; object-position: 50% 20%" loading="lazy"></a>
+        <div>
+          <h2><a href="https://www.dailynebraskan.com/news/chancellor-rodney-bennett-to-get-1-1-million-buyout-for-leaving-unl/article_d04deef2-fb93-4fd8-a2f9-05e8072d8c45.html" target="_blank" rel="noopener">Chancellor Rodney Bennett to get <i class="nb">$1.1 million</i> buyout for leaving UNL</a></h2>
+          <p class="outlet">The Daily Nebraskan, January 2026</p>
         </div>
-        <div class="flex flex-nowrap items-center justify-start gap-3 overflow-x-auto">
-          <a href="https://omaha.com" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/omaha-world-herald.svg" alt="Omaha World-Herald" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
-          <a href="https://www.enterprisepub.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/washington-county-enterprise.png" alt="Washington County Enterprise" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
+      </article>
+      <article>
+        <a href="https://omaha.com/news/state-regional/article_62d9039c-a77e-44cc-b111-06bd3e2e251f.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/6/2d/62d9039c-a77e-44cc-b111-06bd3e2e251f/6940969af1b07.preview.jpg?crop=1499%2C844%2C237%2C286&amp;resize=480%2C270&amp;order=crop%2Cresize" alt="People behind fences and razor wire at the McCook detention center" width="480" height="270" style="aspect-ratio: 3 / 2; object-position: 60% 50%" loading="lazy"></a>
+        <div>
+          <h2><a href="https://omaha.com/news/state-regional/article_62d9039c-a77e-44cc-b111-06bd3e2e251f.html" target="_blank" rel="noopener">Nebraska senators see inside ICE detention center in McCook for the first time</a></h2>
+          <p class="outlet">Omaha World-Herald, December 2025</p>
         </div>
-        <div class="flex flex-nowrap items-center justify-start gap-3 overflow-x-auto">
-          <a href="https://journalstar.com" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/lincoln-journal-star.png" alt="Lincoln Journal Star" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
-          <a href="https://www.stltoday.com/" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/st-louis-post-dispatch.png" alt="St. Louis Post-Dispatch" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
-          <a href="https://www.jacht.agency/" target="_blank" rel="noopener noreferrer" class="shrink-0 flex items-center h-11 md:h-16 px-2 md:px-3 bg-white/95 border border-border-subtle rounded-md">
-            <img src="assets/logos/jacht.png" alt="Jacht" class="h-8 md:h-12 w-auto object-contain transition-transform hover:scale-110"/>
-          </a>
+      </article>
+      <article>
+        <a href="https://omaha.com/news/state-regional/nebraska/article_82544228-0d09-5288-a369-d77212fc3d09.html" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/8/25/82544228-0d09-5288-a369-d77212fc3d09/6ad1185ecb7d7.preview.png?resize=480%2C270" alt="A couple in Lincoln Stars jerseys on the ice" width="480" height="270" style="aspect-ratio: 3 / 2; object-position: 35% 50%" loading="lazy"></a>
+        <div>
+          <h2><a href="https://omaha.com/news/state-regional/nebraska/article_82544228-0d09-5288-a369-d77212fc3d09.html" target="_blank" rel="noopener">They broke the ice at a Lincoln Stars game. They tied the knot at one, too.</a></h2>
+          <p class="outlet">Lincoln Journal Star, October 2026</p>
         </div>
-      </div>
+      </article>
     </div>
-  </section>
+    <details class="more">
+      <summary>More stories</summary>
+      <ul>
+        <li><a href="https://journalstar.com/news/state-regional/article_0dd02c7f-311a-515a-b5c9-f7f202f4eb9d.html" target="_blank" rel="noopener">Two rural Nebraska towns mourn loss of girls, 8 and 12, killed in Fremont plant explosion</a> <span>Omaha World-Herald, August 2025</span></li>
+        <li><a href="https://www.dailynebraskan.com/news/yik-yak-post-of-east-campus-gunman-reported-to-unlpd-an-hour-after-arrival/article_19997d1b-8925-4ffc-8c6c-9080e08308fc.html" target="_blank" rel="noopener">Yik Yak post of East Campus gunman reported to UNLPD an hour after arrival</a> <span>The Daily Nebraskan, April 2026</span></li>
+        <li><a href="https://omaha.com/news/state-regional/article_635efd64-6da7-494e-afa9-e354371f81da.html" target="_blank" rel="noopener">McCook ICE detention center below contracted capacity months after opening</a> <span>Omaha World-Herald, April 2026</span></li>
+        <li><a href="https://www.dailynebraskan.com/news/jeffrey-epstein-calls-university-of-nebraska-creighton-not-good-places/article_961382a0-105f-40bd-b7fe-9100d4f66f42.html" target="_blank" rel="noopener">Epstein says University of Nebraska, Creighton ‘not good places’</a> <span>The Daily Nebraskan, February 2026</span></li>
+        <li><a href="https://journalstar.com/life-entertainment/local/faith-values/article_150c4da3-aa45-43af-81c2-d069619046a9.html" target="_blank" rel="noopener">Nebraska priest was at Vatican to witness history: The first American pope</a> <span>Lincoln Journal Star, May 2025</span></li>
+        <li><a href="https://journalstar.com/sports/huskers/football/article_4e6f519e-6d53-11ef-a496-97e20091e293.html" target="_blank" rel="noopener">‘It felt personal’: Fans on both sides of Nebraska-Colorado rivalry reflect with series’ future uncertain</a> <span>Lincoln Journal Star, September 2024</span></li>
+        <li><a href="https://www.stltoday.com/news/local/business/article_4757b49e-f326-402e-a4b8-d7efa41456eb.html" target="_blank" rel="noopener">Man smashes 5 windows in 2 nights at Steve’s Hot Dogs. Owner isn’t mad at him</a> <span>St. Louis Post-Dispatch, June 2026</span></li>
+        <li><a href="https://omaha.com/life-entertainment/local/article_0976f582-32be-40ac-bc92-4213ace8b7ab.html" target="_blank" rel="noopener">Greg Jones, longtime owner of Omaha’s Barley Street Tavern, dies at 73</a> <span>Omaha World-Herald, July 2025</span></li>
+        <li><a href="https://omaha.com/news/local/article_e07749b1-b310-4347-bc9b-f9ffbf892a54.html" target="_blank" rel="noopener">Richard Huffman, a key player in La Vista’s origins, dies at 89</a> <span>Omaha World-Herald, May 2026</span></li>
+      </ul>
+    </details>
+  </div>
 
-  <!-- Awards -->
-  <section class="py-space-xl">
-    <h2 class="font-headline text-2xl text-ink-primary mb-space-lg">Awards &amp; Recognition</h2>
-    <div class="flex flex-col divide-y divide-border-subtle bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg">
-      <div class="py-space-md px-space-md flex items-start gap-space-sm hover:bg-surface-container transition-colors">
-        <span class="font-label text-[11px] bg-ink-primary/[0.08] border border-ink-primary/15 text-ink-primary px-2 py-0.5 rounded shrink-0 mt-0.5">2026</span>
-        <div>
-          <h3 class="text-base text-ink-primary font-medium">EPPY Award, Best College/University-Produced Community or Niche Website</h3>
-          <p class="text-xs text-ink-tertiary mt-1">Editor &amp; Publisher — for the Lives in the Balance project, which includes <a class="text-zinc-300 underline underline-offset-2 hover:text-ink-primary" href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener noreferrer">"Chaos and confusion inside Omaha's Immigration Court"</a></p>
-        </div>
-      </div>
-      <div class="py-space-md px-space-md flex items-start gap-space-sm hover:bg-surface-container transition-colors">
-        <span class="font-label text-[11px] bg-ink-primary/[0.08] border border-ink-primary/15 text-ink-primary px-2 py-0.5 rounded shrink-0 mt-0.5">2026</span>
-        <div>
-          <h3 class="text-base text-ink-primary font-medium">Pinnacle Awards Honorable Mention, Investigative Story</h3>
-          <p class="text-xs text-ink-tertiary mt-1">College Media Association — <a class="text-zinc-300 underline underline-offset-2 hover:text-ink-primary" href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener noreferrer">"UNL used bad data to make $27.5 million cuts, faculty say"</a></p>
-        </div>
-      </div>
-      <div class="py-space-md px-space-md flex items-start gap-space-sm hover:bg-surface-container transition-colors">
-        <span class="font-label text-[11px] bg-ink-primary/[0.08] border border-ink-primary/15 text-ink-primary px-2 py-0.5 rounded shrink-0 mt-0.5">2026</span>
-        <div>
-          <h3 class="text-base text-ink-primary font-medium">Story of the Year Honorable Mention, In-Depth News Story</h3>
-          <p class="text-xs text-ink-tertiary mt-1">Associated Collegiate Press — <a class="text-zinc-300 underline underline-offset-2 hover:text-ink-primary" href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener noreferrer">"UNL used bad data to make $27.5 million cuts, faculty say"</a></p>
-        </div>
-      </div>
-      <div class="py-space-md px-space-md flex items-start gap-space-sm hover:bg-surface-container transition-colors">
-        <span class="font-label text-[11px] bg-ink-primary/[0.08] border border-ink-primary/15 text-ink-primary px-2 py-0.5 rounded shrink-0 mt-0.5">2026</span>
-        <div>
-          <h3 class="text-base text-ink-primary font-medium">Student Excellence in Written Reporting (Honorable Mention)</h3>
-          <p class="text-xs text-ink-tertiary mt-1">Asian American Journalists Association — <a class="text-zinc-300 underline underline-offset-2 hover:text-ink-primary" href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener noreferrer">"Most of the workers rounded up by ICE at Omaha food plant had no prior criminal history"</a></p>
-        </div>
-      </div>
-      <div class="py-space-md px-space-md flex items-start gap-space-sm hover:bg-surface-container transition-colors">
-        <span class="font-label text-[11px] bg-ink-primary/[0.08] border border-ink-primary/15 text-ink-primary px-2 py-0.5 rounded shrink-0 mt-0.5">2026</span>
-        <div>
-          <h3 class="text-base text-ink-primary font-medium">Student Production Award</h3>
-          <p class="text-xs text-ink-tertiary mt-1">National Academy of Television Arts &amp; Sciences Heartland Region — <a class="text-zinc-300 underline underline-offset-2 hover:text-ink-primary" href="https://www.youtube.com/watch?v=EK8JRFMSdrM" target="_blank" rel="noopener noreferrer">Joyrager - Dooya? (Music Video)</a></p>
-        </div>
-      </div>
-      <div class="py-space-md px-space-md flex items-start gap-space-sm hover:bg-surface-container transition-colors">
-        <span class="font-label text-[11px] bg-ink-primary/[0.08] border border-ink-primary/15 text-ink-primary px-2 py-0.5 rounded shrink-0 mt-0.5">2023</span>
-        <div>
-          <h3 class="text-base text-ink-primary font-medium">Nebraska High School Journalist of the Year</h3>
-        </div>
-      </div>
+  <h2 class="section" id="photography">My photos</h2>
+  <div class="photos">
+    <figure>
+      <a class="photo" href="photos/JPEG/31902350-e8e5-11f0-99f8-b3fa2ebac328.jpg">
+        <img src="photos/JPEG/thumbs/31902350-e8e5-11f0-99f8-b3fa2ebac328.jpg" srcset="photos/JPEG/thumbs/31902350-e8e5-11f0-99f8-b3fa2ebac328.jpg 900w, photos/JPEG/31902350-e8e5-11f0-99f8-b3fa2ebac328.jpg 2200w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A fire truck ladder sprays water on a burned building at night" width="2200" height="1467" loading="lazy">
+      </a>
+      <figcaption>A Lincoln Fire &amp; Rescue firefighter douses smoldering debris at a lumber yard near the University of Nebraska-Lincoln on Tuesday, March 11, 2025, in Lincoln. The fire damaged a nearby home and a few university vehicles.</figcaption>
+    </figure>
+    <figure>
+      <a class="photo" href="photos/JPEG/lawson-washington-touchdown.jpg">
+        <img src="photos/JPEG/thumbs/lawson-washington-touchdown.jpg" srcset="photos/JPEG/thumbs/lawson-washington-touchdown.jpg 900w, photos/JPEG/lawson-washington-touchdown.jpg 1788w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A Washington player dives headfirst past the pylon as fans on the wall react" width="1788" height="1200" loading="lazy">
+      </a>
+      <figcaption>Washington’s Chris Lawson dives into the end zone during the fourth quarter of the game against Nebraska at Memorial Stadium on Saturday, Oct. 31, 2026, in Lincoln.</figcaption>
+    </figure>
+    <figure>
+      <a class="photo" href="photos/JPEG/31bbee40-e8e5-11f0-99f8-b3fa2ebac328A.jpg">
+        <img src="photos/JPEG/thumbs/31bbee40-e8e5-11f0-99f8-b3fa2ebac328A.jpg" srcset="photos/JPEG/thumbs/31bbee40-e8e5-11f0-99f8-b3fa2ebac328A.jpg 900w, photos/JPEG/31bbee40-e8e5-11f0-99f8-b3fa2ebac328A.jpg 1557w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Laney Choboy covers her face with her jersey beside teammates" width="1557" height="1038" loading="lazy">
+      </a>
+      <figcaption>Nebraska’s Laney Choboy (6) wipes her face off after losing the NCAA regional final against Texas A&amp;M at the Bob Devaney Sports Center on Sunday, Dec. 14, 2025, in Lincoln.</figcaption>
+    </figure>
+    <figure>
+      <a class="photo" href="photos/JPEG/st-patricks-day-parade-omaha.jpg">
+        <img src="photos/JPEG/thumbs/st-patricks-day-parade-omaha.jpg" srcset="photos/JPEG/thumbs/st-patricks-day-parade-omaha.jpg 900w, photos/JPEG/st-patricks-day-parade-omaha.jpg 1440w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A child in a green hat and suit with an orange painted beard sits on a curb" width="1440" height="960" loading="lazy">
+      </a>
+      <figcaption>A child watches Omaha’s 148th St. Patrick’s Day parade on Saturday, March 14, 2026, in Omaha.</figcaption>
+    </figure>
+  </div>
+  <details class="more">
+    <summary>More photos</summary>
+    <div class="photos">
+      <figure>
+        <a class="photo" href="photos/JPEG/king-creighton-nebraska.jpg">
+          <img src="photos/JPEG/thumbs/king-creighton-nebraska.jpg" srcset="photos/JPEG/thumbs/king-creighton-nebraska.jpg 900w, photos/JPEG/king-creighton-nebraska.jpg 2000w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Fredrick King holds the ball above two reaching Nebraska players" width="2000" height="1333" loading="lazy">
+        </a>
+        <figcaption>Creighton’s Fredrick King (34) grabs the ball during the second half of the game against Nebraska at the CHI Health Center on Saturday, Dec. 5, 2026, in Omaha. Picked up by the Associated Press.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/plane-pull-lincoln-airport.jpg">
+          <img src="photos/JPEG/thumbs/plane-pull-lincoln-airport.jpg" srcset="photos/JPEG/thumbs/plane-pull-lincoln-airport.jpg 900w, photos/JPEG/plane-pull-lincoln-airport.jpg 1440w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Two people strain on a thick rope tied to a small jet" width="1440" height="960" loading="lazy">
+        </a>
+        <figcaption>Participants pull a plane during the Women in Aviation Cornhusker Chapter Plane Pull at the Lincoln Airport on Saturday, April 12, 2025, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/ziola-wrestling-oklahoma-state.jpg">
+          <img src="photos/JPEG/thumbs/ziola-wrestling-oklahoma-state.jpg" srcset="photos/JPEG/thumbs/ziola-wrestling-oklahoma-state.jpg 900w, photos/JPEG/ziola-wrestling-oklahoma-state.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="One wrestler holds another upside down on the mat" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Cade Ziola grabs Oklahoma State’s Cody Merrill during the match at the Bob Devaney Sports Center on Sunday, Dec. 21, 2025, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/31aef5f0-e8e5-11f0-99f8-b3fa2ebac328.jpg">
+          <img src="photos/JPEG/thumbs/31aef5f0-e8e5-11f0-99f8-b3fa2ebac328.jpg" srcset="photos/JPEG/thumbs/31aef5f0-e8e5-11f0-99f8-b3fa2ebac328.jpg 900w, photos/JPEG/31aef5f0-e8e5-11f0-99f8-b3fa2ebac328.jpg 2200w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Jared Garcia smiles in a crowd of students on the basketball court" width="2200" height="1467" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Jared Garcia (15) celebrates winning the game against Michigan State as fans storm the court at Pinnacle Bank Arena on Friday, Jan. 2, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/318f38f0-e8e5-11f0-99f8-b3fa2ebac328.jpg">
+          <img src="photos/JPEG/thumbs/318f38f0-e8e5-11f0-99f8-b3fa2ebac328.jpg" srcset="photos/JPEG/thumbs/318f38f0-e8e5-11f0-99f8-b3fa2ebac328.jpg 900w, photos/JPEG/318f38f0-e8e5-11f0-99f8-b3fa2ebac328.jpg 1604w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A girl on someone’s shoulders and a boy blow party horns at each other" width="1604" height="1070" loading="lazy">
+        </a>
+        <figcaption>Camden Chadwell, 12, left, and Lila Chadwell, 3, blow horns at each other at the Henry Doorly Zoo &amp; Aquarium’s Noon Year’s Eve celebration. The event offered an early alternative for families with young children to ring in 2026.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/murray-volleyball-texas.jpg">
+          <img src="photos/JPEG/thumbs/murray-volleyball-texas.jpg" srcset="photos/JPEG/thumbs/murray-volleyball-texas.jpg 900w, photos/JPEG/murray-volleyball-texas.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Harper Murray hits a volleyball into two Texas blockers" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Harper Murray (27) hits the ball against Texas’ Taylor Harvey (10) and Cari Spears (23) during the second set of the game at the Bob Devaney Sports Center on Friday, Dec. 11, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/hoiberg-loose-ball-michigan-state.jpg">
+          <img src="photos/JPEG/thumbs/hoiberg-loose-ball-michigan-state.jpg" srcset="photos/JPEG/thumbs/hoiberg-loose-ball-michigan-state.jpg 900w, photos/JPEG/hoiberg-loose-ball-michigan-state.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Four basketball players sprawl on the court reaching for the ball" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Sam Hoiberg (1) grabs the ball from Michigan State’s Kur Teng (2) during the second half of the game at Pinnacle Bank Arena on Friday, Jan. 2, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/barney-memorial-stadium-overhead.jpg">
+          <img src="photos/JPEG/thumbs/barney-memorial-stadium-overhead.jpg" srcset="photos/JPEG/thumbs/barney-memorial-stadium-overhead.jpg 900w, photos/JPEG/barney-memorial-stadium-overhead.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Football players run and dive across the red N in the end zone, seen from above" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Jacory Barney Jr. (2) runs the ball during the second half of the game against North Dakota at Memorial Stadium on Saturday, Sept. 19, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/volleyball-fan-silhouette-texas.jpg">
+          <img src="photos/JPEG/thumbs/volleyball-fan-silhouette-texas.jpg" srcset="photos/JPEG/thumbs/volleyball-fan-silhouette-texas.jpg 900w, photos/JPEG/volleyball-fan-silhouette-texas.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A fan in silhouette raises both arms above a volleyball court" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>A fan cheers after Nebraska scores during the second set of the game against Texas at the Bob Devaney Sports Center on Friday, Dec. 11, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/69b5c02c8004e.image.webp">
+          <img src="photos/JPEG/thumbs/69b5c02c8004e.image.jpg" srcset="photos/JPEG/thumbs/69b5c02c8004e.image.jpg 900w, photos/JPEG/69b5c02c8004e.image.webp 1476w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A corgi in a green bandana walks in a parade" width="1476" height="984" loading="lazy">
+        </a>
+        <figcaption>The Omaha Corgi Crew during the St. Patrick’s Day parade in downtown Omaha on Saturday, March 14, 2026.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/buyuktuncel-mast-michigan-state.jpg">
+          <img src="photos/JPEG/thumbs/buyuktuncel-mast-michigan-state.jpg" srcset="photos/JPEG/thumbs/buyuktuncel-mast-michigan-state.jpg 900w, photos/JPEG/buyuktuncel-mast-michigan-state.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Basketball players tangle under the hoop, seen from above" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Berke Büyüktuncel (9) and Rienk Mast (51) reach for the ball during the first half of the game against Michigan State at Pinnacle Bank Arena on Friday, Jan. 2, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/choboy-dig-texas-am.jpg">
+          <img src="photos/JPEG/thumbs/choboy-dig-texas-am.jpg" srcset="photos/JPEG/thumbs/choboy-dig-texas-am.jpg 900w, photos/JPEG/choboy-dig-texas-am.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Laney Choboy dives low to dig a volleyball" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Laney Choboy (6) digs the ball during the fourth set of the game against Texas A&amp;M at the Bob Devaney Sports Center on Sunday, Dec. 14, 2025, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/frager-creighton-nebraska.jpg">
+          <img src="photos/JPEG/thumbs/frager-creighton-nebraska.jpg" srcset="photos/JPEG/thumbs/frager-creighton-nebraska.jpg 900w, photos/JPEG/frager-creighton-nebraska.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Braden Frager drives into a Creighton defender in front of a full arena" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Braden Frager (5) dribbles the ball against Creighton’s Hudson Greer (10) during the first half of the game at the CHI Health Center on Saturday, Dec. 5, 2026, in Omaha. Picked up by the Associated Press.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/pickleball-dance-marathon.jpg">
+          <img src="photos/JPEG/thumbs/pickleball-dance-marathon.jpg" srcset="photos/JPEG/thumbs/pickleball-dance-marathon.jpg 900w, photos/JPEG/pickleball-dance-marathon.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="A pickleball player eyes the ball at the net" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Devin Henk hits the ball during the University of Nebraska Dance Marathon Pickleball tournament at the Harper Public Tennis Courts on Thursday, Aug. 27, 2026, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/emmett-johnson-michigan-state.jpg">
+          <img src="photos/JPEG/thumbs/emmett-johnson-michigan-state.jpg" srcset="photos/JPEG/thumbs/emmett-johnson-michigan-state.jpg 900w, photos/JPEG/emmett-johnson-michigan-state.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Emmett Johnson runs down the sideline ahead of a defender" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Emmett Johnson (21) runs the ball into the end zone during the third quarter of the game against Michigan State at Memorial Stadium on Saturday, Oct. 4, 2025, in Lincoln.</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="photos/JPEG/essegian-rutgers.jpg">
+          <img src="photos/JPEG/thumbs/essegian-rutgers.jpg" srcset="photos/JPEG/thumbs/essegian-rutgers.jpg 900w, photos/JPEG/essegian-rutgers.jpg 1763w" sizes="(max-width: 700px) 100vw, (max-width: 1280px) 50vw, 604px" alt="Connor Essegian shoots over two Rutgers defenders" width="1763" height="1175" loading="lazy">
+        </a>
+        <figcaption>Nebraska’s Connor Essegian (0) jumps to shoot the ball during the game against Rutgers at Pinnacle Bank Arena on Thursday, Jan. 16, 2025, in Lincoln.</figcaption>
+      </figure>
     </div>
-  </section>
+  </details>
 
-  <!-- Writing -->
-  <section class="scroll-mt-20 py-space-xl" id="writing">
-    <h2 class="font-headline text-3xl md:text-4xl text-ink-primary mb-space-lg">Featured Work</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
-
-      <!-- Flagship: UNL budget cuts scoop -->
-      <article class="flex flex-col justify-between bg-surface-container border border-ink-primary/20 p-space-md rounded-xl hover:border-ink-primary/40 transition-all group md:col-span-2 shadow-xl shadow-black/60">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
-          <div class="md:col-span-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-space-xs font-label text-xs mb-space-xs">
-                <span class="text-ink-primary font-medium">The Daily Nebraskan</span>
-                <span class="text-zinc-400">· Oct. 31, 2025</span>
-              </div>
-              <h3 class="font-headline text-2xl md:text-3xl text-ink-primary group-hover:text-zinc-200 transition-colors mb-space-xs leading-snug">
-                <a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener noreferrer">UNL used bad data to make $27.5 million cuts, faculty say</a>
-              </h3>
-            </div>
-            <div class="mt-space-md pt-2 border-t border-border-subtle">
-              <span class="font-label text-xs text-zinc-400">Pinnacle Awards Honorable Mention, Investigative Story · Story of the Year Honorable Mention, In-Depth News Story</span>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle">
-              <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/dailynebraskan.com/content/tncms/assets/v3/editorial/8/aa/8aa2c322-85f8-4925-a4c0-16885f9f90ec/690284e5174ba.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Flagship: Omaha ICE raid detainees scoop -->
-      <article class="flex flex-col justify-between bg-surface-container border border-ink-primary/20 p-space-md rounded-xl hover:border-ink-primary/40 transition-all group md:col-span-2 shadow-xl shadow-black/60">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
-          <div class="md:col-span-8 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center gap-space-xs font-label text-xs mb-space-xs">
-                <span class="text-ink-primary font-medium">Omaha World-Herald</span>
-                <span class="text-zinc-400">· June 21, 2025</span>
-              </div>
-              <h3 class="font-headline text-2xl md:text-3xl text-ink-primary group-hover:text-zinc-200 transition-colors mb-space-xs leading-snug">
-                <a href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener noreferrer">Most of Omaha ICE raid detainees had no criminal record</a>
-              </h3>
-            </div>
-            <div class="mt-space-md pt-2 border-t border-border-subtle">
-              <span class="font-label text-xs text-zinc-400">Student Excellence in Written Reporting (Honorable Mention) · Asian American Journalists Association</span>
-            </div>
-          </div>
-          <div class="md:col-span-4">
-            <a href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener noreferrer" class="block rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle">
-              <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/4/8d/48d546aa-e476-4fa0-a305-ea19a038f674/685639cece02c.preview.png?crop=1600%2C840%2C0%2C29&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://www.stltoday.com/news/local/crime-courts/article_98b76691-8411-46e3-9818-d48b2059b610.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/stltoday.com/content/tncms/assets/v3/editorial/9/8b/98b76691-8411-46e3-9818-d48b2059b610/6a545379ecc2b.preview.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">St. Louis Post-Dispatch</span>
-          <span class="text-ink-tertiary">July 13, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://www.stltoday.com/news/local/crime-courts/article_98b76691-8411-46e3-9818-d48b2059b610.html" target="_blank" rel="noopener noreferrer">Guards left inmates roaming free in St. Louis County jail, made riot worse, report says</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/news/local/crime-courts/article_c03690a8-0295-4c16-9e73-656b5446dd06.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/c/03/c03690a8-0295-4c16-9e73-656b5446dd06/686ffdae3862b.preview.png?resize=1200%2C675" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">July 2025</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/news/local/crime-courts/article_c03690a8-0295-4c16-9e73-656b5446dd06.html" target="_blank" rel="noopener noreferrer">ICE operation that netted ‘MS-13 kingpin’ spanned both sides of Nebraska-Iowa border</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://www.dailynebraskan.com/news/chancellor-rodney-bennett-to-get-1-1-million-buyout-for-leaving-unl/article_d04deef2-fb93-4fd8-a2f9-05e8072d8c45.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/dailynebraskan.com/content/tncms/assets/v3/editorial/7/c7/7c7a3da2-faa6-11ef-b159-db4e3aea5264/67c9cac1d38c1.image.jpg?resize=1200%2C800" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">The Daily Nebraskan</span>
-          <span class="text-ink-tertiary">Jan. 7, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://www.dailynebraskan.com/news/chancellor-rodney-bennett-to-get-1-1-million-buyout-for-leaving-unl/article_d04deef2-fb93-4fd8-a2f9-05e8072d8c45.html" target="_blank" rel="noopener noreferrer">Chancellor Rodney Bennett to get $1.1 million buyout for leaving UNL</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://www.dailynebraskan.com/news/yik-yak-post-of-east-campus-gunman-reported-to-unlpd-an-hour-after-arrival/article_19997d1b-8925-4ffc-8c6c-9080e08308fc.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/dailynebraskan.com/content/tncms/assets/v3/editorial/5/40/5405b445-61c8-4862-94af-a2b2a73bf116/68671b2f1401c.image.jpg?resize=1200%2C800" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">The Daily Nebraskan</span>
-          <span class="text-ink-tertiary">April 7, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://www.dailynebraskan.com/news/yik-yak-post-of-east-campus-gunman-reported-to-unlpd-an-hour-after-arrival/article_19997d1b-8925-4ffc-8c6c-9080e08308fc.html" target="_blank" rel="noopener noreferrer">Yik Yak post of East Campus gunman reported to UNLPD an hour after arrival</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/news/local/article_10f919e4-8d35-4b71-8b67-d9ed748ab0b8.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/1/0f/10f919e4-8d35-4b71-8b67-d9ed748ab0b8/6894ed6c549f1.preview.jpg?crop=1920%2C1008%2C0%2C35&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">Aug. 11, 2025</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/news/local/article_10f919e4-8d35-4b71-8b67-d9ed748ab0b8.html" target="_blank" rel="noopener noreferrer">Horizon Biofuels plant had dust complaints before fatal explosion</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://www.dailynebraskan.com/news/jeffrey-epstein-calls-university-of-nebraska-creighton-not-good-places/article_961382a0-105f-40bd-b7fe-9100d4f66f42.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/dailynebraskan.com/content/tncms/assets/v3/editorial/8/d6/8d612ce7-c2f9-4ef0-bdfc-18015fe89e95/698bc0c7d405f.image.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">The Daily Nebraskan</span>
-          <span class="text-ink-tertiary">Feb. 11, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://www.dailynebraskan.com/news/jeffrey-epstein-calls-university-of-nebraska-creighton-not-good-places/article_961382a0-105f-40bd-b7fe-9100d4f66f42.html" target="_blank" rel="noopener noreferrer">Epstein says University of Nebraska, Creighton ‘not good places’</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/news/state-regional/article_635efd64-6da7-494e-afa9-e354371f81da.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/6/35/635efd64-6da7-494e-afa9-e354371f81da/69e21d0105717.preview.jpg?crop=1763%2C926%2C0%2C125&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">April 18, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/news/state-regional/article_635efd64-6da7-494e-afa9-e354371f81da.html" target="_blank" rel="noopener noreferrer">McCook ICE detention center below contracted capacity months after opening</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/news/state-regional/article_62d9039c-a77e-44cc-b111-06bd3e2e251f.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/6/2d/62d9039c-a77e-44cc-b111-06bd3e2e251f/6940969af1b07.preview.jpg?crop=1499%2C844%2C237%2C286&amp;resize=1200%2C675&amp;order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">Dec. 15, 2025</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/news/state-regional/article_62d9039c-a77e-44cc-b111-06bd3e2e251f.html" target="_blank" rel="noopener noreferrer">Nebraska senators see inside ICE detention center in McCook for the first time</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://livesinthebalance.news/wp-content/uploads/2026/05/Screenshot-2026-05-16-at-16.11.35.png" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Lives in the Balance</span>
-          <span class="text-ink-tertiary">June 15, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener noreferrer">Chaos and confusion inside Omaha's Immigration Court</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://journalstar.com/news/state-regional/article_0dd02c7f-311a-515a-b5c9-f7f202f4eb9d.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.chicago2.vip.townnews.com/journalstar.com/content/tncms/assets/v3/editorial/0/dd/0dd02c7f-311a-515a-b5c9-f7f202f4eb9d/688d45ca66570.preview.png?resize=1200%2C675" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">Aug. 1, 2025</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://journalstar.com/news/state-regional/article_0dd02c7f-311a-515a-b5c9-f7f202f4eb9d.html" target="_blank" rel="noopener noreferrer">Two rural Nebraska towns mourn loss of girls, 8 and 12, killed in Fremont plant explosion</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://www.stltoday.com/news/local/business/article_4757b49e-f326-402e-a4b8-d7efa41456eb.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/stltoday.com/content/tncms/assets/v3/editorial/4/75/4757b49e-f326-402e-a4b8-d7efa41456eb/6a1f36704a2b1.preview.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">St. Louis Post-Dispatch</span>
-          <span class="text-ink-tertiary">June 4, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://www.stltoday.com/news/local/business/article_4757b49e-f326-402e-a4b8-d7efa41456eb.html" target="_blank" rel="noopener noreferrer">Man smashes 5 windows in 2 nights at Steve’s Hot Dogs. Owner isn’t mad at him</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://journalstar.com/life-entertainment/local/faith-values/article_150c4da3-aa45-43af-81c2-d069619046a9.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.chicago2.vip.townnews.com/journalstar.com/content/tncms/assets/v3/editorial/1/50/150c4da3-aa45-43af-81c2-d069619046a9/681d1766be8b9.preview.jpg?crop=1763%2C926%2C0%2C124&resize=1200%2C630&order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Lincoln Journal Star</span>
-          <span class="text-ink-tertiary">May 8, 2025</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://journalstar.com/life-entertainment/local/faith-values/article_150c4da3-aa45-43af-81c2-d069619046a9.html" target="_blank" rel="noopener noreferrer">Nebraska priest was at Vatican to witness history: The first American pope</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/news/state-regional/nebraska/article_82544228-0d09-5288-a369-d77212fc3d09.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/8/25/82544228-0d09-5288-a369-d77212fc3d09/6ad1185ecb7d7.preview.png?resize=1200%2C675" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Lincoln Journal Star</span>
-          <span class="text-ink-tertiary">Oct. 16, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/news/state-regional/nebraska/article_82544228-0d09-5288-a369-d77212fc3d09.html" target="_blank" rel="noopener noreferrer">They broke the ice at a Lincoln Stars game. They tied the knot at one, too.</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://journalstar.com/sports/huskers/football/article_4e6f519e-6d53-11ef-a496-97e20091e293.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="assets/clips/ljs-nebraska-colorado-fans.jpg" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Lincoln Journal Star</span>
-          <span class="text-ink-tertiary">Sept. 7, 2024</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://journalstar.com/sports/huskers/football/article_4e6f519e-6d53-11ef-a496-97e20091e293.html" target="_blank" rel="noopener noreferrer">‘It felt personal’: Fans on both sides of Nebraska-Colorado rivalry reflect with series’ future uncertain</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/life-entertainment/local/article_0976f582-32be-40ac-bc92-4213ace8b7ab.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/0/97/0976f582-32be-40ac-bc92-4213ace8b7ab/688becc038f64.preview.png?resize=1200%2C675" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">July 31, 2025</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/life-entertainment/local/article_0976f582-32be-40ac-bc92-4213ace8b7ab.html" target="_blank" rel="noopener noreferrer">Greg Jones, longtime owner of Omaha’s Barley Street Tavern, dies at 73</a>
-        </h3>
-      </article>
-
-      <article class="flex flex-col justify-between bg-surface border border-border-subtle p-space-md rounded-xl hover:border-zinc-500 transition-all group shadow-md">
-        <a href="https://omaha.com/news/local/article_e07749b1-b310-4347-bc9b-f9ffbf892a54.html" target="_blank" rel="noopener noreferrer" class="mb-space-sm rounded-lg overflow-hidden aspect-video bg-noir-bg border border-border-subtle block">
-          <img alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://bloximages.newyork1.vip.townnews.com/omaha.com/content/tncms/assets/v3/editorial/e/07/e07749b1-b310-4347-bc9b-f9ffbf892a54/6a0b85b855d6c.preview.jpg?crop=1055%2C594%2C37%2C620&amp;resize=1200%2C675&amp;order=crop%2Cresize" loading="lazy"/>
-        </a>
-        <div class="flex items-center justify-between font-label text-[11px] mb-space-xs">
-          <span class="text-zinc-400 uppercase tracking-wider">Omaha World-Herald</span>
-          <span class="text-ink-tertiary">May 18, 2026</span>
-        </div>
-        <h3 class="font-headline text-xl text-ink-primary group-hover:text-zinc-200 transition-colors leading-snug">
-          <a href="https://omaha.com/news/local/article_e07749b1-b310-4347-bc9b-f9ffbf892a54.html" target="_blank" rel="noopener noreferrer">Richard Huffman, a key player in La Vista’s origins, dies at 89</a>
-        </h3>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- Photography -->
-  <section class="scroll-mt-20 py-space-xl" id="photography">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-space-lg gap-space-xs">
+  <h2 class="section" id="video">Video</h2>
+  <div class="videos">
+    <article>
+      <a class="play" href="https://www.youtube.com/watch?v=EK8JRFMSdrM" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/video/joyrager-dooya.jpg" alt="Two people in glasses talk while walking through a wooded area" width="640" height="358" loading="lazy"></a>
       <div>
-        <h2 class="font-headline text-3xl md:text-4xl text-ink-primary">Photography</h2>
-        <p class="text-xs text-ink-tertiary mt-1">A selection of moments captured from Nebraska Athletics to breaking news and community events.</p>
+        <h2><a href="https://www.youtube.com/watch?v=EK8JRFMSdrM" target="_blank" rel="noopener">Joyrager, “Dooya?”</a></h2>
+        <p>Music video</p>
+        <p class="award">Student Production Award, National Academy of Television Arts &amp; Sciences Heartland Region, 2026.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-1 bg-surface border border-border-subtle p-1 rounded-lg text-zinc-400 font-label text-xs">
-        <button class="photo-tab-btn active bg-ink-primary text-noir-bg font-medium px-3 py-1 rounded transition-colors" data-target="all" type="button" aria-pressed="true">All</button>
-        <button class="photo-tab-btn px-3 py-1 rounded hover:text-ink-primary transition-colors" data-target="news" type="button" aria-pressed="false">News, Politics &amp; Features</button>
-        <button class="photo-tab-btn px-3 py-1 rounded hover:text-ink-primary transition-colors" data-target="sports" type="button" aria-pressed="false">Sports</button>
-        <button class="photo-tab-btn px-3 py-1 rounded hover:text-ink-primary transition-colors" data-target="music" type="button" aria-pressed="false">Music &amp; Concerts</button>
+    </article>
+    <article>
+      <a class="play" href="https://www.youtube.com/watch?v=a7qSZyAqEJE" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/video/on-the-border.jpg" alt="A person in a bandanna and a heavy coat speaks inside a home" width="480" height="268" loading="lazy"></a>
+      <div>
+        <h2><a href="https://www.youtube.com/watch?v=a7qSZyAqEJE" target="_blank" rel="noopener">On the Border: Sherry Wounded Foot’s Story</a></h2>
+        <p>Documentary. I assisted with filming.</p>
+        <p class="award">Award of Excellence, Documentary Competition, Broadcast Education Association On-Location, 2024.</p>
       </div>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md" id="photo-gallery">
+    </article>
+  </div>
+  <h2 class="section" id="awards">Awards</h2>
+  <div class="awards">
+    <article>
+      <h3>EPPY Award, Best College/University-Produced Community or Niche Website</h3>
+      <p>Editor &amp; Publisher, 2026</p>
+      <p><a href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener">Chaos and confusion inside Omaha’s Immigration Court</a>, part of the Lives in the Balance project</p>
+    </article>
+    <article>
+      <h3>Pinnacle Awards honorable mention, Investigative Story</h3>
+      <p>College Media Association, 2026</p>
+      <p><a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener">UNL used bad data to make <i class="nb">$27.5 million</i> cuts, faculty say</a></p>
+    </article>
+    <article>
+      <h3>Story of the Year honorable mention, <i class="nb">In-Depth</i> News Story</h3>
+      <p>Associated Collegiate Press, 2026</p>
+      <p><a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener">UNL used bad data to make <i class="nb">$27.5 million</i> cuts, faculty say</a></p>
+    </article>
+    <article>
+      <h3>Student Excellence in Written Reporting, honorable mention</h3>
+      <p>Asian American Journalists Association, 2026</p>
+      <p><a href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener">Most of Omaha ICE raid detainees had no criminal record</a></p>
+    </article>
+    <article>
+      <h3>Student Production Award</h3>
+      <p>National Academy of Television Arts &amp; Sciences Heartland Region, 2026</p>
+      <p><a href="https://www.youtube.com/watch?v=EK8JRFMSdrM" target="_blank" rel="noopener">Joyrager, “Dooya?”</a>, a music video</p>
+    </article>
+    <article>
+      <h3>Nebraska High School Journalist of the Year</h3>
+      <p>2023</p>
+    </article>
+  </div>
+</main>
 
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31902350-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31902350-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Lincoln Fire & Rescue" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">A Lincoln Fire &amp; Rescue firefighter douses smoldering debris at a lumber yard near the University of Nebraska-Lincoln on Tuesday, March 11, 2025, in Lincoln. The fire damaged a nearby home and a few university vehicles.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/68044d92cca6c.hires.jpg" data-full="photos/JPEG/68044d92cca6c.hires.jpg" alt="Anti-Trump protest" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Demonstrators gather outside the Nebraska Republican Party headquarters for an anti-Trump protest on Saturday, April 19, 2025, in Lincoln. Protests took place in cities all over the United States as part of the 50501 movement, short for 50 protests, 50 states, one movement.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/318acc20-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/318acc20-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Charlie Kirk vigil" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">A person in a Make America Great Again hat holds flowers at a Charlie Kirk vigil outside the Nebraska Union on Wednesday, Sept. 17, 2025, in Lincoln. Kirk, the CEO and co-founder of Turning Point USA, was shot and killed at Utah Valley University on Wednesday, Sept. 10.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/663289492b976.image.jpg" data-full="photos/JPEG/663289492b976.image.jpg" alt="Paul Barnes piano" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Reflected in the raised lid of a piano, UNL Professor of Piano Paul Barnes performs an outdoor set inside the Richard Serra sculpture "Greenpoint" on Wednesday, May 1, 2024. The pop-up performance kicked off the Lincoln Calling music and arts festival, featuring works by composer Philip Glass as a tribute to the late sculptor.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/318f38f0-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/318f38f0-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Noon Year's Eve" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Camden Chadwell, 12, left, and Lila Chadwell, 3, blow horns at each other at the Henry Doorly Zoo &amp; Aquarium’s Noon Year's Eve celebration. The event offered an early alternative for families with young children to ring in 2026.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/67b652c396034.image.jpg" data-full="photos/JPEG/67b652c396034.image.jpg" alt="Off Leash Dog Bar" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Dogs run around Off Leash Dog Bar on Tuesday, Feb. 18, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="news">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/69b5c02c8004e.image.jpg" data-full="photos/JPEG/69b5c02c8004e.image.webp" alt="Omaha Corgi Crew at St. Patrick’s Day parade" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">The Omaha Corgi Crew during the St. Patrick’s Day parade in downtown Omaha on Saturday, March 14, 2026.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31aef5f0-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31aef5f0-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Nebraska Basketball Court Storming" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Jared Garcia (15) celebrates winning the game against Michigan State as fans storm the court at Pinnacle Bank Arena on Friday, Jan. 2, 2026, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31ae32a0-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31ae32a0-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Nebraska Football" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Nyziah Hunter (13) runs the ball into the end zone without one of his cleats during the fourth quarter of the game against Michigan State at Memorial Stadium on Saturday, Oct. 4, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31bbee40-e8e5-11f0-99f8-b3fa2ebac328A.jpg" data-full="photos/JPEG/31bbee40-e8e5-11f0-99f8-b3fa2ebac328A.jpg" alt="Nebraska Volleyball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Laney Choboy (6) wipes her face off after losing the NCAA regional final against Texas A&amp;M at the Bob Devaney Sports Center on Sunday, Dec. 14, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/JK0A2867.JPG" data-full="photos/JPEG/JK0A2867.JPG" alt="Nebraska Football" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Dwayne McDougle III (26) tackles North Dakota's Matt Lawson (4) during the first half of a college football game at Memorial Stadium on Saturday, Sept. 19, 2026, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/JK0A3365.JPG" data-full="photos/JPEG/JK0A3365.JPG" alt="Nebraska Football" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Owen Chambliss (0) misses a tackle against North Dakota's Jerry Kaminski (1) during the first half of a college football game at Memorial Stadium on Saturday, Sept. 19, 2026, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/JK0A3740.JPG" data-full="photos/JPEG/JK0A3740.JPG" alt="Nebraska Football" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">North Dakota’s Grant Noland (27) tackles Nebraska’s Luke Lindenmeyer (8) during the first half of a college football game at Memorial Stadium on Saturday, Sept. 19, 2026, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/318fae20-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/318fae20-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Nebraska Football" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Emmett Johnson (21) scores a touchdown during the second quarter of the game against Akron at Memorial Stadium on Saturday, Sept. 6, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/JK0A9763.jpg" data-full="photos/JPEG/JK0A9763.jpg" alt="Nebraska Men's Basketball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska's Berke Büyüktuncel (9) dunks the ball during the second half of the game against West Georgia at Pinnacle Bank Arena on Monday, Nov. 3, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/693f4eda83565.image.jpg" data-full="photos/JPEG/693f4eda83565.image.jpg" alt="Nebraska Volleyball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Andi Jackson (15) hits the ball during the fourth set of the game against Texas A&amp;M at the Bob Devaney Sports Center on Sunday, Dec. 14, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31c9a9e0-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31c9a9e0-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Nebraska Volleyball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska celebrates as Creighton’s serve goes out of bounds during the third set of the game at the CHI Health Center on Tuesday, Sept. 16, 2025, in Omaha.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31dbab40-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31dbab40-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Nebraska Men's Basketball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Sam Hoiberg (1), New Hampshire's KiJan Robinson (8) and John Squire (7) reach for the ball during the first half of the game at Pinnacle Bank Arena on Tuesday, Dec. 30, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/6948ba0f0b155.hires-2.jpg" data-full="photos/JPEG/6948ba0f0b155.hires-2.jpg" alt="Nebraska Basketball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska's Sam Hoiberg (1) jumps to shoot the ball during the second half of the game against North Dakota at Pinnacle Bank Arena on Sunday, Dec. 21, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31a07700-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31a07700-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Nebraska Men's Basketball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska’s Jamarques Lawrence (10) dribbles the ball during the first half of the game against Michigan State at Pinnacle Bank Arena on Friday, Jan. 2, 2026, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/6948ba141c28a.image.jpg" data-full="photos/JPEG/6948ba141c28a.image.jpg" alt="Nebraska Men's Basketball" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska's Jamarques Lawrence (10) dribbles the ball during the second half of the game against North Dakota at Pinnacle Bank Arena on Sunday, Dec. 21, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="sports">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/4V0A0150%202.jpg" data-full="photos/JPEG/4V0A0150%202.jpg" alt="Pinnacle Bank Arena AVCA" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Nebraska Volleyball unveils its new hype video during the AVCA tournament match against Stanford on Sunday, Aug. 24, 2025, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="music">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/JK0A0810.jpg" data-full="photos/JPEG/JK0A0810.jpg" alt="Joyrager Performance" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Joyrager performs at UPC’s Battle of the Bands at the Bourbon Theatre, 1415 O St., on Wednesday, Oct. 1, 2025, in Lincoln. Joyrager and Hold Your Breath were voted as the winners of Battle of the Bands.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="music">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31ad6f50-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31ad6f50-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Battle of the Bands" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Mauricio Aguilera-Ortiz of Hold Your Breath performs at Battle of the Bands at the Bourbon Theatre on Wednesday, Oct. 1, 2025, in Lincoln. Hold Your Breath and Joyrager were voted as the winners of Battle of the Bands.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="music">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/69918ea941d6f.image.jpg" data-full="photos/JPEG/69918ea941d6f.image.jpg" alt="Social Cinema" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Social Cinema performs at Bodega’s Alley for night four of Lincoln Exposed on Sunday, Feb. 15, 2026, in Lincoln.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="music">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/31a001d0-e8e5-11f0-99f8-b3fa2ebac328.jpg" data-full="photos/JPEG/31a001d0-e8e5-11f0-99f8-b3fa2ebac328.jpg" alt="Faith Revival Night" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">The Mercy City Church worship team perform during the Faith Revival Night at East Stadium Loop on Sunday, Nov. 9, 2025, in Lincoln. Nebraska’s Dylan Raiola and Mercy City Church put on the event to get more people connected to their faith.</figcaption>
-      </figure>
-
-      <figure class="photo-card group flex flex-col bg-surface border border-border-subtle rounded-xl overflow-hidden shadow-lg hover:border-zinc-500 transition-colors" data-category="music">
-        <button type="button" class="photo-open-btn relative aspect-[4/3] bg-noir-bg overflow-hidden w-full text-left block p-0 border-0 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink-primary focus-visible:outline-offset-[-2px]">
-          <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="photos/JPEG/thumbs/JK0A8041.JPG" data-full="photos/JPEG/JK0A8041.JPG" alt="Car Bar at Battle of the Bands" loading="lazy"/>
-        </button>
-        <figcaption class="p-space-md text-xs text-zinc-300 leading-relaxed">Car Bar performs during the University of Nebraska-Lincoln’s Battle of the Bands at the Bourbon Theatre on Wednesday, Sept. 30, 2026, in Lincoln.</figcaption>
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- Video -->
-  <section class="scroll-mt-20 py-space-xl" id="video">
-    <h2 class="font-headline text-3xl md:text-4xl text-ink-primary mb-space-lg">Video</h2>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
-
-      <div class="bg-surface border border-border-subtle p-space-md rounded-xl shadow-lg flex flex-col hover:border-zinc-500 transition-colors">
-        <div class="video-container relative pb-[56.25%] h-0 overflow-hidden rounded-lg border border-border-subtle mb-space-sm">
-          <iframe class="absolute top-0 left-0 w-full h-full" src="https://mediahub.unl.edu/media/26546?format=iframe&autoplay=0" title="Video Player: Run-Hide-Fight Active Shooter Preparedness" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <h3 class="font-headline text-lg text-ink-primary mb-1">Run-Hide-Fight Active Shooter Preparedness</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">I directed this educational video for the <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary" href="https://news.unl.edu/article/experience-lab-produces-educational-video-on-active-shooter-response-for-unlpd" target="_blank" rel="noopener noreferrer">University of Nebraska-Lincoln Police Department</a> as part of a class project in the Production House experience lab. The video promotes campus safety by detailing the "Run, Hide, Fight" active shooter response strategy.</p>
-      </div>
-
-      <div class="bg-surface border border-border-subtle p-space-md rounded-xl shadow-lg flex flex-col hover:border-zinc-500 transition-colors">
-        <div class="video-container relative pb-[56.25%] h-0 overflow-hidden rounded-lg border border-border-subtle mb-space-sm">
-          <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/a7qSZyAqEJE?si=P3Za_M8T93sWH9-2" title="YouTube video player: On the Border: Sherry Wounded Foot's Story" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <h3 class="font-headline text-lg text-ink-primary mb-1">On the Border: Sherry Wounded Foot's Story</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed mb-space-sm">I assisted with filming an in-depth investigative reporting documentary led by Marissa Lindemann and Olivia Reed, and published by <a class="text-ink-primary underline underline-offset-4 decoration-zinc-600 hover:decoration-ink-primary" href="https://www.nebraskanewsservice.net/investigative/on-the-border-sherry-wounded-foots-story/article_7b7f7504-0c93-11ef-b62d-97c5ff0f39b5.html" target="_blank" rel="noopener noreferrer">Nebraska News Service</a>. Lindemann and Reed created the documentary for an in-depth reporting class on murdered and missing marginalized women. Specifically, I was brought on to help capture interviews and b-roll during their trip to Pine Ridge, South Dakota.</p>
-        <p class="text-xs text-zinc-500 italic leading-relaxed">*The documentary received an Award of Excellence from the <a class="text-zinc-300 underline underline-offset-4 decoration-zinc-600 hover:text-ink-primary hover:decoration-ink-primary" href="https://www.beaweb.org/OL/2024_student-winners" target="_blank" rel="noopener noreferrer">Broadcast Education Association On Location</a>.</p>
-      </div>
-
-      <div class="bg-surface border border-border-subtle p-space-md rounded-xl shadow-lg flex flex-col hover:border-zinc-500 transition-colors">
-        <div class="video-container relative pb-[56.25%] h-0 overflow-hidden rounded-lg border border-border-subtle mb-space-sm">
-          <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/EK8JRFMSdrM?si=33PJib4ZIu4U4jAg" title="YouTube video player: Joyrager - Dooya?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" loading="lazy" allowfullscreen></iframe>
-        </div>
-        <h3 class="font-headline text-lg text-ink-primary mb-1">Joyrager - Dooya?</h3>
-        <p class="text-xs text-zinc-500 italic leading-relaxed">This music video won a Student Production Award from the Heartland Region of the National Academy of Television Arts &amp; Sciences (NATAS).</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Projects -->
-  <section class="scroll-mt-20 py-space-xl" id="projects">
-    <h2 class="font-headline text-3xl md:text-4xl text-ink-primary mb-space-lg">Projects</h2>
-    <div class="bg-surface border border-border-subtle rounded-xl p-space-lg shadow-lg">
-      <h3 class="font-headline text-2xl text-ink-primary mb-space-xs">Nebraska State Contracts</h3>
-      <p class="text-sm text-zinc-300 leading-relaxed mb-space-md max-w-2xl">A searchable database of Nebraska state contracts. I built a scraper that pulls contracts and purchase orders from the Nebraska State Contracts Database — over 700,000 records across 92 state agencies, boards, commissions and the University of Nebraska and Nebraska State College systems — and publishes them into an easily searchable site.</p>
-      <div class="flex flex-wrap items-center gap-space-sm">
-        <a class="inline-flex items-center gap-1.5 bg-ink-primary text-noir-bg font-label text-xs font-semibold px-4 py-2 rounded hover:bg-ink-secondary transition-all" href="ne-contracts/">Open the database</a>
-        <a class="inline-flex items-center gap-1.5 bg-surface-container border border-border-subtle text-zinc-300 hover:text-ink-primary hover:border-zinc-400 font-label text-xs px-4 py-2 rounded transition-colors" href="https://github.com/diepjustin/ne-contracts" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+<footer>
+  <section class="foot" id="about">
+    <div class="me">
+      <img src="assets/diepjustin-mug.jpeg" alt="Justin Diep" width="800" height="800" loading="lazy">
+      <div>
+        <p>I’m a senior journalism student at the University of Nebraska-Lincoln, a news intern at the Lincoln Journal Star and an assistant news editor and photographer at The Daily Nebraskan, where I lead coverage of the NU Board of Regents and university administration.</p>
+        <p>I’ve also interned at the St. Louis Post-Dispatch and the Omaha World-Herald.</p>
+        <p class="social"><a href="https://x.com/Justin_Diep_" target="_blank" rel="noopener">X / Twitter</a><a href="https://www.instagram.com/justin_diep_photography/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/diepjustin" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
     </div>
-  </section>
-
-  <!-- Contact -->
-  <section class="scroll-mt-20 py-space-xl bg-surface border border-border-subtle rounded-xl p-space-lg mb-space-lg" id="contact">
-    <div class="max-w-2xl mx-auto flex flex-col items-center text-center">
-      <h2 class="font-headline text-3xl text-ink-primary mb-space-xs">Let's Connect</h2>
-      <p class="text-sm text-zinc-300 mb-space-lg max-w-lg leading-relaxed">I'm always looking for new reporting opportunities and creative collaborations. Drop me a line below.</p>
-      <form action="https://api.web3forms.com/submit" method="POST" class="w-full flex flex-col gap-space-sm text-left">
+    <div id="projects">
+      <h2>Data</h2>
+      <p><a href="ne-contracts/" target="_blank" rel="noopener">Nebraska State Contracts</a><br>A searchable database of more than 700,000 records</p>
+    </div>
+    <div id="contact">
+      <h2>Contact</h2>
+      <form action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="71d9c2c5-cc13-47a5-8b1c-6b508c1d7421">
-        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+        <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off">
         <input type="hidden" name="subject" value="New message from diepjustin.github.io">
-        <label for="contact-name" class="sr-only">Your Name</label>
-        <input id="contact-name" class="w-full bg-noir-bg border border-border-subtle px-space-sm py-2.5 rounded text-ink-primary text-base md:text-sm focus:outline-none focus:border-ink-primary focus:ring-1 focus:ring-ink-primary placeholder:text-zinc-600 transition-colors" type="text" name="name" placeholder="Your Name" required>
-        <label for="contact-email" class="sr-only">Your Email</label>
-        <input id="contact-email" class="w-full bg-noir-bg border border-border-subtle px-space-sm py-2.5 rounded text-ink-primary text-base md:text-sm focus:outline-none focus:border-ink-primary focus:ring-1 focus:ring-ink-primary placeholder:text-zinc-600 transition-colors" type="email" name="email" placeholder="Your Email" required>
-        <label for="contact-message" class="sr-only">Your Message</label>
-        <textarea id="contact-message" class="w-full bg-noir-bg border border-border-subtle px-space-sm py-2.5 rounded text-ink-primary text-base md:text-sm focus:outline-none focus:border-ink-primary focus:ring-1 focus:ring-ink-primary placeholder:text-zinc-600 transition-colors" name="message" placeholder="Your Message" rows="5" required></textarea>
-        <button class="inline-flex items-center justify-center gap-1.5 bg-ink-primary text-noir-bg font-label text-xs font-semibold px-6 py-2.5 rounded hover:bg-ink-secondary transition-all shadow-md mt-space-xs" type="submit">
-          <span>Send Message</span>
-        </button>
+        <label for="contact-name">Your name</label>
+        <input id="contact-name" type="text" name="name" autocomplete="name" required>
+        <label for="contact-email">Your email</label>
+        <input id="contact-email" type="email" name="email" autocomplete="email" required>
+        <label for="contact-message">Your message</label>
+        <textarea id="contact-message" name="message" rows="3" required></textarea>
+        <button type="submit">Send</button>
       </form>
     </div>
   </section>
-
-</div>
-</main>
-
-<div id="lightbox" class="hidden fixed inset-0 z-[2000] bg-black/90 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Photo viewer">
-  <button id="lightbox-close" aria-label="Close" class="absolute top-4 right-4 md:top-6 md:right-8 text-zinc-300 hover:text-ink-primary text-4xl font-bold leading-none z-10">&times;</button>
-  <button id="lightbox-prev" aria-label="Previous photo" class="absolute left-1 md:left-4 top-1/2 -translate-y-1/2 text-zinc-300 hover:text-ink-primary text-5xl font-bold select-none px-3 py-2 z-10">&#8249;</button>
-  <button id="lightbox-next" aria-label="Next photo" class="absolute right-1 md:right-4 top-1/2 -translate-y-1/2 text-zinc-300 hover:text-ink-primary text-5xl font-bold select-none px-3 py-2 z-10">&#8250;</button>
-  <img id="lightbox-img" class="block mx-auto max-w-[90%] max-h-[75vh] mt-[6vh] rounded-lg" alt=""/>
-  <div id="lightbox-caption" class="mx-auto w-4/5 max-w-2xl text-center text-zinc-300 text-sm leading-relaxed py-space-md"></div>
-</div>
-
-<footer class="w-full bg-noir-bg border-t border-border-subtle">
-  <div class="max-w-5xl mx-auto px-gutter-mobile md:px-margin py-space-lg flex flex-col md:flex-row md:items-center md:justify-between gap-space-sm text-ink-tertiary text-xs">
-    <p>© 2026 Justin Diep.</p>
-    <a class="hover:text-ink-primary transition-colors" href="#">↑ Back to top</a>
-  </div>
 </footer>
+</div>
+
+<dialog id="viewer" aria-label="Photo viewer">
+  <button id="viewer-close" type="button" aria-label="Close">&times;</button>
+  <button id="viewer-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button id="viewer-next" type="button" aria-label="Next photo">&#8250;</button>
+  <img alt="">
+  <p></p>
+</dialog>
 
 <script>
-  // Theme toggle (light/dark), persisted to localStorage
-  (() => {
-    const root = document.documentElement;
-    const toggles = [
-      { btn: document.getElementById('theme-toggle'), icon: document.getElementById('theme-toggle-icon') },
-      { btn: document.getElementById('theme-toggle-mobile'), icon: document.getElementById('theme-toggle-icon-mobile') }
-    ];
-    const sync = () => {
-      const isLight = root.classList.contains('light');
-      toggles.forEach(({ btn, icon }) => {
-        if (!btn) return;
-        btn.setAttribute('aria-pressed', String(isLight));
-        btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
-        if (icon) icon.textContent = isLight ? 'light_mode' : 'dark_mode';
-      });
-    };
-    toggles.forEach(({ btn }) => {
-      if (!btn) return;
-      btn.addEventListener('click', () => {
-        const isLight = root.classList.toggle('light');
-        try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) {}
-        sync();
-      });
-    });
-    sync();
-  })();
+  // Clicking a photo opens the full-size file in the viewer. Without JavaScript the link just opens the file.
+  {
+    const viewer = document.getElementById('viewer');
+    const picture = viewer.querySelector('img');
+    const caption = viewer.querySelector('p');
+    const photos = [...document.querySelectorAll('.photo')];
+    let current = 0;
 
-  // Mobile nav toggle
-  const navToggle = document.getElementById('mobile-nav-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
-  navToggle.addEventListener('click', () => {
-    const isHidden = mobileNav.classList.toggle('hidden');
-    navToggle.setAttribute('aria-expanded', String(!isHidden));
-  });
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileNav.classList.add('hidden')));
-
-  // Photography category filter
-  document.addEventListener('DOMContentLoaded', () => {
-    const buttons = document.querySelectorAll('.photo-tab-btn');
-    const cards = document.querySelectorAll('.photo-card');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => {
-          b.classList.remove('bg-ink-primary', 'text-noir-bg', 'font-medium');
-          b.classList.add('text-zinc-400');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('bg-ink-primary', 'text-noir-bg', 'font-medium');
-        btn.classList.remove('text-zinc-400');
-        btn.setAttribute('aria-pressed', 'true');
-        const target = btn.getAttribute('data-target');
-        cards.forEach(card => {
-          card.style.display = (target === 'all' || card.getAttribute('data-category') === target) ? 'flex' : 'none';
-        });
-      });
-    });
-
-    // Lightbox with prev/next navigation, scoped to the currently filtered photos
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const lbClose = document.getElementById('lightbox-close');
-    const lbPrev = document.getElementById('lightbox-prev');
-    const lbNext = document.getElementById('lightbox-next');
-
-    let lbGroup = [];
-    let lbIndex = 0;
-    let lbTrigger = null;
-
-    const visiblePhotoImages = () => Array.from(document.querySelectorAll('#photo-gallery .photo-card'))
-      .filter(card => card.style.display !== 'none')
-      .map(card => card.querySelector('img'));
-
-    const showLbPhoto = (i) => {
-      if (!lbGroup.length) return;
-      lbIndex = (i + lbGroup.length) % lbGroup.length;
-      const img = lbGroup[lbIndex];
-      lightboxImg.src = img.dataset.full || img.src;
-      lightboxImg.alt = img.alt;
-      const caption = img.closest('figure')?.querySelector('figcaption');
-      lightboxCaption.textContent = caption ? caption.textContent.trim() : '';
+    const show = (i) => {
+      current = (i + photos.length) % photos.length;
+      const link = photos[current];
+      picture.src = link.href;
+      picture.alt = link.querySelector('img').alt;
+      caption.textContent = link.closest('figure').querySelector('figcaption').textContent;
     };
 
-    const openLightbox = (img, trigger) => {
-      lbGroup = visiblePhotoImages();
-      const idx = lbGroup.indexOf(img);
-      lbTrigger = trigger || null;
-      lightbox.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-      showLbPhoto(idx === -1 ? 0 : idx);
-      lbClose.focus();
-    };
+    photos.forEach((link, i) => link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      show(i);
+      viewer.showModal();
+    }));
 
-    const closeLightbox = () => {
-      lightbox.classList.add('hidden');
-      document.body.style.overflow = '';
-      if (lbTrigger) { lbTrigger.focus(); lbTrigger = null; }
-    };
-
-    document.querySelectorAll('#photo-gallery .photo-card .photo-open-btn').forEach(btn => {
-      btn.addEventListener('click', () => openLightbox(btn.querySelector('img'), btn));
+    document.getElementById('viewer-close').addEventListener('click', () => viewer.close());
+    document.getElementById('viewer-prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('viewer-next').addEventListener('click', () => show(current + 1));
+    viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
+    viewer.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
     });
-
-    lbClose.addEventListener('click', closeLightbox);
-    lbPrev.addEventListener('click', (e) => { e.stopPropagation(); showLbPhoto(lbIndex - 1); });
-    lbNext.addEventListener('click', (e) => { e.stopPropagation(); showLbPhoto(lbIndex + 1); });
-    lightbox.addEventListener('click', (e) => { if (e.target === lightbox || e.target === lightboxCaption) closeLightbox(); });
-
-    document.addEventListener('keydown', (e) => {
-      if (lightbox.classList.contains('hidden')) return;
-      if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft') showLbPhoto(lbIndex - 1);
-      else if (e.key === 'ArrowRight') showLbPhoto(lbIndex + 1);
-      else if (e.key === 'Tab') {
-        const focusable = [lbClose, lbPrev, lbNext];
-        const current = focusable.indexOf(document.activeElement);
-        e.preventDefault();
-        const next = e.shiftKey
-          ? focusable[(current - 1 + focusable.length) % focusable.length]
-          : focusable[(current + 1) % focusable.length];
-        next.focus();
-      }
-    });
-
-    let touchStartX = null;
-    lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-    lightbox.addEventListener('touchend', (e) => {
-      if (touchStartX === null) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      if (Math.abs(dx) > 40) showLbPhoto(lbIndex + (dx < 0 ? 1 : -1));
-      touchStartX = null;
-    }, { passive: true });
-  });
+  }
 </script>
-
 </body>
 </html>

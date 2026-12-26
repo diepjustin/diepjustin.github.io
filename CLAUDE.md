@@ -8,10 +8,10 @@ Plain static site — hand-written HTML and inline CSS. No framework, no package
 
 ## Layout
 
-- `index.html` — the whole homepage in one file (header, Hero, About with publication logos, Awards, Featured Work, Photography with a tabbed gallery and lightbox, Video, Projects, Contact form). Sections use `id` anchors (`#about`, `#writing`, `#photography`, `#video`, `#projects`, `#contact`); styling is Tailwind utility classes from the Play CDN plus a few CSS custom properties (`--noir-bg`, `--ink-primary`, …) that the light/dark toggle swaps.
+- `index.html` — the whole homepage in one file: header, stories (three up top, then six more and a "More stories" list), photos (four, then "More photos"), video, awards, and a footer with the bio, data project and contact form. Sections use `id` anchors (`#writing`, `#photography`, `#video`, `#awards`, `#about`, `#projects`, `#contact`). Styling is plain CSS in the `<style>` block at the top; fonts are Merriweather (headlines) and Libre Franklin (text) from Google Fonts. The only script is the photo viewer at the bottom.
 - `404.html` — custom not-found page.
-- `assets/` — profile photo (`diepjustin-mug.jpeg`), `justin-diep-resume.pdf` and `logos/` (the publication logos in About), all linked from `index.html`.
-- `photos/JPEG/` — the photography the homepage serves. `photos/JPEG/thumbs/` holds 900px copies (`sips -Z 900 -s formatOptions 80`) that the gallery grid loads; the lightbox opens the full-size file via `data-full`. Only these folders are referenced; the camera originals were untracked on 8 Sep 2026.
+- `assets/` — profile photo (`diepjustin-mug.jpeg`), `justin-diep-resume.pdf`, `clips/` (story pictures not loaded from the newspapers' sites) and `video/` (video thumbnails), linked from `index.html`. `logos/` is left over from the previous design.
+- `photos/JPEG/` — the photography the homepage serves. `photos/JPEG/thumbs/` holds 900px copies (`sips -Z 900 -s formatOptions 80`) for small screens; `srcset` picks between the two and the photo viewer opens the full-size file. Some files are left over from the previous design's larger gallery. Only these folders are referenced; the camera originals were untracked on 8 Sep 2026.
 - `serve.py` — preview server. With every data project split into its own repo, only the homepage lives here now; run it from the repo root and open http://127.0.0.1:8765/, or just open `index.html` directly since the homepage fetches nothing.
 - `main-in-ballot-search/` — a small standalone sub-page (`index.html` + `cleanmail.csv`). Not a data project, stays in this repo.
 - `robots.txt`, `sitemap.xml` — the sitemap lists the homepage, the ballot page and each data project's `/<name>/` path. Those URLs didn't change when the projects moved to their own repos, so the entries are still correct as-is.
@@ -44,6 +44,6 @@ repo has no Python project and no tests; `serve.py` is the only script.
 
 ## Working on the site
 
-- Article/award entries live directly in `index.html` as `<article>` blocks styled with Tailwind utility classes; each has a publication label and a right-aligned date. Copy an existing block and match its classes when adding entries.
+- Article/award entries live directly in `index.html` as `<article>` blocks. Copy an existing block when adding one. Story pictures have no captions; every photo in the gallery has one. Don't crop gallery photos.
 - To preview locally, run `python3 serve.py` in the repo root and open http://127.0.0.1:8765/ (or open `index.html` directly; the homepage fetches nothing).
 - Deploy = commit + push to `origin/main` (only when the user asks).
