@@ -9,8 +9,9 @@ Plain static site — hand-written HTML and inline CSS. No framework, no package
 ## Layout
 
 - `index.html` — the whole homepage in one file: header, stories (three up top, then six more and a "More stories" list), photos (four, then "More photos"), video, awards, and a footer with the bio, data project and contact form. Sections use `id` anchors (`#writing`, `#photography`, `#video`, `#awards`, `#about`, `#projects`, `#contact`). Styling is plain CSS in the `<style>` block at the top; fonts are Merriweather (headlines) and Libre Franklin (text) from Google Fonts. The only script is the photo viewer at the bottom.
+- `resume.html` — the resume as a page, with its own copy of the homepage's header styles and a print layout that fits one sheet. The "Resume" menu link goes here.
 - `404.html` — custom not-found page.
-- `assets/` — profile photo (`diepjustin-mug.jpeg`), `justin-diep-resume.pdf`, `clips/` (story pictures not loaded from the newspapers' sites) and `video/` (video thumbnails), linked from `index.html`. `logos/` is left over from the previous design.
+- `assets/` — profile photo (`diepjustin-mug.jpeg`), `justin-diep-resume.pdf` (older PDF, no longer linked), `clips/` (story pictures not loaded from the newspapers' sites) and `video/` (video thumbnails), linked from `index.html`. `logos/` is left over from the previous design.
 - `photos/JPEG/` — the photography the homepage serves. `photos/JPEG/thumbs/` holds 900px copies (`sips -Z 900 -s formatOptions 80`) for small screens; `srcset` picks between the two and the photo viewer opens the full-size file. Some files are left over from the previous design's larger gallery. Only these folders are referenced; the camera originals were untracked on 8 Sep 2026.
 - `serve.py` — preview server. With every data project split into its own repo, only the homepage lives here now; run it from the repo root and open http://127.0.0.1:8765/, or just open `index.html` directly since the homepage fetches nothing.
 - `main-in-ballot-search/` — a small standalone sub-page (`index.html` + `cleanmail.csv`). Not a data project, stays in this repo.

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume - Justin Diep</title>
+<meta name="description" content="Resume of Justin Diep, a Nebraska based reporter and photographer.">
+<meta property="og:title" content="Resume - Justin Diep">
+<meta property="og:description" content="Experience, education, freelance work and awards.">
+<meta property="og:image" content="https://diepjustin.github.io/assets/diepjustin-mug.jpeg">
+<meta property="og:url" content="https://diepjustin.github.io/resume.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:opsz,wdth,wght@18..144,87,700&amp;family=Libre+Franklin:wght@400;600&amp;display=swap">
+<style>
+  /* Merriweather's hyphen is wide enough to read as a dash in headlines, so hyphens there come from a system serif. */
+  @font-face { font-family: Hyphen; font-weight: 700; unicode-range: U+2D; src: local('Georgia Bold'), local('Georgia-Bold'), local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), local('Liberation Serif Bold'); }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font: 400 15px/1.5 'Libre Franklin', 'Franklin Gothic Medium', Arial, sans-serif; }
+  h1, h2, h3, p, ul, figure { margin: 0; padding: 0; min-width: 0; }
+  h1, h2, h3 { font-family: Hyphen, Merriweather, Georgia, serif; font-weight: 700; font-stretch: 87%; letter-spacing: -.003em; }
+  ul { list-style: none; }
+  img { display: block; width: 100%; object-fit: cover; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #0b5cad; outline-offset: 2px; }
+  .nb { font-style: normal; white-space: nowrap; }
+  .skip { position: absolute; left: -9999px; z-index: 1; padding: 10px 16px; background: #111; color: #fff; }
+  .skip:focus { left: 8px; top: 8px; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+  /* Header */
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; padding: 12px 0 14px; }
+  h1 { margin-right: auto; font-size: 28px; line-height: 1.3; }
+  nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .who { width: 100%; color: #444; }
+
+  /* Resume */
+  .site { margin-right: auto; font-family: Hyphen, Merriweather, Georgia, serif; font-size: 28px; font-weight: 700; font-stretch: 87%; line-height: 1.3; letter-spacing: -.003em; }
+  .site a { text-decoration: none; }
+  nav [aria-current] { text-decoration: underline; }
+  .print { display: none; }
+  main { max-width: 1000px; padding: 18px 0 72px; }
+  main h1 { margin: 0 0 32px; font-size: 38px; line-height: 1.15; }
+  section { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 32px; }
+  section + section { margin-top: 48px; }
+  main h2 { font-size: 20px; line-height: 1.3; }
+  article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 24px; }
+  article + article { margin-top: 26px; }
+  main h3 { font-size: 18px; line-height: 1.4; }
+  .role, .text, main ul { grid-column: 1; }
+  .role, .when { color: #555; }
+  .when { grid-column: 2; grid-row: 1 / span 2; font-size: 14px; line-height: 1.8; text-align: right; }
+  .when span { display: block; }
+  main ul { margin-top: 6px; padding-left: 18px; list-style: disc; }
+  main li { margin-top: 4px; }
+
+  @media (max-width: 1000px) {
+    .page { padding: 0 18px; }
+    header { padding: 12px 0 6px; }
+    nav { width: 100%; }
+    section { grid-template-columns: minmax(0, 1fr); }
+    main h2 { margin-bottom: 14px; font-size: 24px; }
+  }
+  @media (max-width: 700px) {
+    nav { gap: 0 14px; }
+    main { padding: 12px 0 48px; }
+    main h1 { margin-bottom: 26px; font-size: 32px; }
+    article { grid-template-columns: minmax(0, 1fr); }
+    .when { grid-column: 1; grid-row: auto; text-align: left; line-height: 1.5; }
+  }
+  @media print {
+    @page { size: letter; margin: .4in .55in; }
+    body { font-size: 9.2pt; line-height: 1.3; }
+    .page, main { max-width: none; padding: 0; }
+    header, .skip, main h1 { display: none; }
+    .print { display: block; margin-bottom: 4pt; text-align: center; }
+    .print b { display: block; font: 700 17pt/1.2 Merriweather, Georgia, serif; font-stretch: 87%; }
+    section, article { display: block; }
+    section + section { margin-top: 7pt; }
+    main h2 { margin: 0 0 2pt; font-size: 11pt; }
+    article + article { margin-top: 4pt; }
+    #awards article + article { margin-top: 0; }
+    article { break-inside: avoid; }
+    main h3, .role, .text { display: inline; }
+    main h3 { margin-right: 5pt; font-size: 10pt; }
+    .role, .when { color: #333; }
+    .when { float: right; margin-left: 14pt; font-size: 9pt; line-height: 1.4; }
+    main ul { margin-top: 1pt; padding-left: 11pt; }
+    main li { margin-top: 0; }
+    a { text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<div class="page">
+<header>
+  <p class="site"><a href="./">Justin Diep</a></p>
+  <nav aria-label="Main">
+    <a href="./#writing">Stories</a>
+    <a href="./#photography">Photos</a>
+    <a href="./#about">About</a>
+    <a href="./#contact">Contact</a>
+    <a href="resume.html" aria-current="page">Resume</a>
+  </nav>
+</header>
+
+<main id="main-content">
+  <p class="print"><b>Justin Diep</b>diepjustin.com</p>
+  <h1>Resume</h1>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div>
+      <article>
+        <h3>University of Nebraska-Lincoln</h3>
+        <p class="when"><span>Graduating May 2027</span></p>
+        <p class="role">Bachelor of Journalism. Majors: Journalism, Advertising and Public Relations, and Broadcasting-Media Production</p>
+        <ul>
+          <li>Nebraska News Service: covered <a href="https://www.nebraskanewsservice.net/news/south-omaha-to-mccook-a-freshman-senators-fight-for-nebraska-s-immigrant-community/article_6c1eb962-03b7-4493-9fc5-1aac3ec96437.html" target="_blank" rel="noopener">a state senator’s fight with the governor over an ICE center</a>.</li>
+          <li>In-depth reporting class on <a href="https://livesinthebalance.news/inside-omaha-immigration-court/" target="_blank" rel="noopener">Immigration Courts</a>, republished by Midwest Newsroom.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div>
+      <article>
+        <h3>Daily Nebraskan</h3>
+        <p class="when"><span>Aug. 2023 – present</span></p>
+        <p class="role">Assistant News Editor &amp; Photographer, Lincoln, Neb.</p>
+        <ul>
+          <li>Led several stories reporting on UNL’s $27.5 million budget cuts, breaking leaked documents showing <a href="https://www.dailynebraskan.com/news/unl-used-bad-data-to-make-27-5-million-cuts-faculty-say/article_8ad30fe6-4f53-4b7a-9071-5e222854fe6e.html" target="_blank" rel="noopener">UNL used bad data</a> for the cuts and received CMA Pinnacle and ACP Story of the Year, honorable mentions for the story.</li>
+          <li>Beat coverage of student government and university administration.</li>
+          <li>Photographed Husker football, basketball and volleyball.</li>
+          <li>Became an assistant editor after serving as a senior news reporter and staff writer.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Lincoln Journal Star</h3>
+        <p class="when"><span>Aug. 2026 – present</span> <span>Aug. 2024 – May 2025</span></p>
+        <p class="role">News Intern, Lincoln, Neb.</p>
+        <ul>
+          <li>Reporting on local business, political races and breaking news in Nebraska’s state capital.</li>
+          <li>Wrote court-records stories, features and obituaries, such as a <a href="https://journalstar.com/life-entertainment/local/faith-values/article_150c4da3-aa45-43af-81c2-d069619046a9.html" target="_blank" rel="noopener">Nebraska priest at the pope’s election</a>.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Jacht Ad Agency</h3>
+        <p class="when"><span>Aug. 2026 – Dec. 2026</span> <span>Jan. 2026 – May 2026</span></p>
+        <p class="role">Videographer, Lincoln, Neb.</p>
+        <ul>
+          <li>Created videos and other marketing materials for real world clients in a student-run advertising agency.</li>
+          <li>Integrated Functional Materials: created an animated explainer video of how their product works for its new website.</li>
+          <li>Nebraska Extension Disaster Education Network (EDEN): shot and edited an English and Spanish PSA on disaster preparedness.</li>
+          <li>Nebraska Broadcasters Association: assisted in a social media toolkit and training for rural radio stations.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>St. Louis Post-Dispatch</h3>
+        <p class="when"><span>June 2026 – Aug. 2026</span></p>
+        <p class="role">Metro Intern, St. Louis, Mo.</p>
+        <ul>
+          <li>Reported on a 102-page internal report showing <a href="https://www.stltoday.com/news/local/crime-courts/article_98b76691-8411-46e3-9818-d48b2059b610.html" target="_blank" rel="noopener">guards let inmates roam free and worsened a county jail riot</a>, contradicting official statements.</li>
+          <li>Covered public safety, state and federal courts around the St. Louis metro.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Omaha World-Herald</h3>
+        <p class="when"><span>June 2025 – May 2026</span></p>
+        <p class="role">News Intern, Omaha, Neb.</p>
+        <ul>
+          <li>Co-authored a court-records investigation of over 60 Glenn Valley Foods ICE raid detainees, finding <a href="https://omaha.com/news/local/crime-courts/article_48d546aa-e476-4fa0-a305-ea19a038f674.html" target="_blank" rel="noopener">most had no criminal record</a> and complicating federal claims, which earned an AAJA honorable mention in Student Excellence in Written Reporting.</li>
+          <li>Spotted that an ICE arrest of an alleged <a href="https://omaha.com/news/local/crime-courts/article_c03690a8-0295-4c16-9e73-656b5446dd06.html" target="_blank" rel="noopener">MS-13 kingpin</a> took place in Council Bluffs, Iowa and not in Omaha as claimed. The story was the most-read across all of Lee Enterprises dailies the next day.</li>
+          <li>Found <a href="https://omaha.com/news/local/article_10f919e4-8d35-4b71-8b67-d9ed748ab0b8.html" target="_blank" rel="noopener">regulators flagged a faulty dust system</a> at a wood pellet plant five months before a fatal blast.</li>
+          <li>Used data to show <a href="https://omaha.com/news/state-regional/article_635efd64-6da7-494e-afa9-e354371f81da.html" target="_blank" rel="noopener">Nebraska’s ICE detention center ran below capacity</a>, shorting a $14 million payment.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Washington County Enterprise</h3>
+        <p class="when"><span>May 2024 – Aug. 2024</span></p>
+        <p class="role">Reporting Intern, Blair, Neb.</p>
+        <ul>
+          <li>Reported and photographed the 2024 Missouri River flood and local news for rural weeklies in eastern Nebraska and western Iowa.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="freelance">
+    <h2>Freelance work</h2>
+    <div>
+      <article>
+        <h3>The New York Times</h3>
+        <p class="when"><span>Nov. 2026</span></p>
+        <p class="text">Interviewed Nebraska voters at the polls. (<a href="https://www.nytimes.com/2026/11/04/us/trump-allies-defeated-midterms.html" target="_blank" rel="noopener">Contributed reporting</a>)</p>
+      </article>
+      <article>
+        <h3>Minnesota Star Tribune</h3>
+        <p class="when"><span>Sept. 2026</span></p>
+        <p class="text">Pulled federal writ of <a href="https://www.startribune.com/how-five-newsrooms-investigated-operation-metro-surge/601921124" target="_blank" rel="noopener">habeas corpus petitions</a> for ICE detainees in Nebraska.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="data">
+    <h2>Data project</h2>
+    <div>
+      <article>
+        <h3><a href="ne-contracts/">Nebraska State Contracts</a></h3>
+        <p class="text">Built a free searchable site of all 730,000+ state contract records for journalists.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="awards">
+    <h2>Awards</h2>
+    <div>
+      <article>
+        <h3>Asian American Journalists Association</h3>
+        <p class="when"><span>2026</span></p>
+        <p class="text">Student Excellence in Written Reporting, honorable mention</p>
+      </article>
+      <article>
+        <h3>College Media Association Pinnacle Awards</h3>
+        <p class="when"><span>2026</span></p>
+        <p class="text">Investigative Story, honorable mention</p>
+      </article>
+      <article>
+        <h3>Associated Collegiate Press Story of the Year</h3>
+        <p class="when"><span>2026</span></p>
+        <p class="text">In-Depth News, honorable mention</p>
+      </article>
+      <article>
+        <h3>National Academy of Television Arts &amp; Sciences, Heartland Region</h3>
+        <p class="when"><span>2026</span></p>
+        <p class="text">Student Production Award, Music Video</p>
+      </article>
+    </div>
+  </section>
+</main>
+</div>
+
+</body>
+</html>
